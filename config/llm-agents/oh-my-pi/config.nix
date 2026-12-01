@@ -112,7 +112,7 @@
     agentPrewalk.designer = "on";
     enableEffort = true;
     maxEffort = "xhigh";
-    autoParallel = "suggest";
+    autoParallel = "off";
     crossInstance = true;
     maxRecursionDepth = 2;
   };
