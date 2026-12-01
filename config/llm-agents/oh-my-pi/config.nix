@@ -9,8 +9,11 @@
   terminal.showProgress = true;
   tui.textSizing = true;
   tui.vimMode = true;
+  tui.vimYankToClipboard = true;
   tui.autoGraph = "smart";
+  tui.codeFrame = true;
   display.cacheMissMarker = true;
+  display.toolActivity = "concise";
 
   # model
   defaultThinkingLevel = "auto";
@@ -49,7 +52,7 @@
   btw.inject = true;
   doubleEscapeAction = "tree";
   startup.checkUpdate = false;
-  setupVersion = 2;
+  setupVersion = 3;
   marketplace.autoUpdate = "off";
   features.unexpectedStopDetection = "smart";
   error.notify = "on";
@@ -57,7 +60,6 @@
   # context
   contextPromotion.enabled = true;
   compaction = {
-    thresholdPercent = 80;
     methodOrder = [
       "remote"
       "snapcompact"
@@ -111,12 +113,13 @@
     maxEffort = "xhigh";
     autoParallel = "suggest";
     crossInstance = true;
+    maxRecursionDepth = 2;
   };
-  prewalk.auto = "on";
+  prewalk.auto = "suggest";
 
   # providers
   providers = {
-    fetch = "native";
+    fetch = "local";
     anthropic.slowMode = "auto";
     tinyModelDevice = "auto";
     tinyModelDtype = "auto";
@@ -148,7 +151,14 @@
   # omp config audit decisions (see .omp/commands/omp-config-audit.md)
   # These comments are durable audit state; future runs must preserve them.
   # - modelRoles.{default,smol,slow,plan,task,commit,advisor,vision}: intentionally left unmanaged; skip in future audits.
-  # - stt.modelName: intentionally left unmanaged; skip in future audits.
   # - power.sleepPrevention: intentionally left unmanaged; skip in future audits.
+  # - textVerbosity: intentionally left unmanaged; skip in future audits.
+  # - stt.enabled: intentionally left unmanaged; skip in future audits.
+  # - stt.submitTrigger: intentionally left unmanaged; skip in future audits.
+  # - modelRoles.dictation: intentionally left unmanaged; skip in future audits.
+  # - modelRoles.speech: intentionally left unmanaged; skip in future audits.
+  # - retry.fallbackChains.dictation: intentionally left unmanaged; skip in future audits.
+  # - eval.tools.enabled: declined as a new setting; skip in future audits.
+  # - auth.encrypt: declined as a new setting; skip in future audits.
 
 }
