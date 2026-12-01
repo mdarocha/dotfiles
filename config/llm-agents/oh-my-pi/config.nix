@@ -2,8 +2,9 @@
 {
   # appearance
   theme = {
-    dark = "dark-solarized";
-    light = "light-solarized";
+    # omp 19.3 restyled the built-in solarized themes; ./themes keeps the canonical palette.
+    dark = "dark-solarized-classic";
+    light = "light-solarized-classic";
   };
   symbolPreset = "nerd";
   terminal.showProgress = true;
