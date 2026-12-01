@@ -42,6 +42,10 @@ in
     programs.nixvim = {
       enable = true;
 
+      # nixpkgs-unstable moves to the next release before nixvim main does,
+      # and the nixvim check fails on the resulting version warning.
+      version.enableNixpkgsReleaseCheck = false;
+
       # Import order is the order of each module's Lua in init.lua.
       imports = [
         ./core
