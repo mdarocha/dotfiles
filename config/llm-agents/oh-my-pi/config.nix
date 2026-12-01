@@ -13,7 +13,7 @@
   tui.autoGraph = "smart";
   tui.codeFrame = true;
   display.cacheMissMarker = true;
-  display.toolActivity = "concise";
+  display.toolActivity = "detailed";
 
   # model
   defaultThinkingLevel = "auto";
@@ -116,7 +116,7 @@
     crossInstance = true;
     maxRecursionDepth = 2;
   };
-  prewalk.auto = "suggest";
+  prewalk.auto = "on";
 
   # providers
   providers = {
