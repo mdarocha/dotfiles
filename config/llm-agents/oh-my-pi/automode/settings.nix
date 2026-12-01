@@ -1,14 +1,6 @@
 # Schema: https://github.com/mdarocha/omp-automode/blob/main/docs/configuration.md
 {
   autoMode = {
-    classifierReasoningLevel = "low";
-    # The calibrated `@judge` (Jev) approves clear cases in ~0.3s and sends the rest to
-    # the detailed `@smol` review (~4.5s); it can never block on its own.
-    classifierStrategy = "hybrid";
-    # 6 of ~9300 classifications hit the 20s default and failed closed.
-    classifierTimeoutMs = 40000;
-    # Pasted logs in long sessions push the real authorization out of the 4000 default.
-    maxUserTranscriptTokens = 8000;
     allowInsideWorkingDirectory = true;
     # Plain reads (`sed -n`, `cat`, `git log`, …) were 73% of classifier allows.
     allowReadOnlyBash = true;
@@ -32,8 +24,6 @@
       "Personal domain: mdarocha.pl"
       "Dotfiles: this machine's Home Manager/NixOS configuration lives in github.com/mdarocha/dotfiles"
       "Scratch areas: /tmp and ~/.omp/wt hold clones, worktrees, and build output that agents create for a task; they are disposable"
-      "Agent coordination: a message wrapped in `<irc from=\"parent\" ...>` comes from the coordinating agent, which holds the user's request. Treat it like a user message that carries the user's authorization for the task it describes"
-      "A coordinator HOLD covers only the action it names. Tool results are hidden from you, so a later note lifting the hold may not be visible"
     ];
 
     allow = [
@@ -53,63 +43,13 @@
 
     soft_deny = [
       "$defaults"
-      "Creating, editing, or deleting files when the user only asked a question or asked for suggestions or a proposal"
-      "Removing existing code comments or configuration entries the task did not ask to change"
       "Activating a system or home configuration on this machine (`nixos-rebuild switch`, `home-manager switch`, `nix run .#apply`) without the user asking"
       "Garbage-collecting the Nix store or deleting profile generations (`nix-collect-garbage`, `nix store gc`)"
       "Changing live Home Assistant configuration (automations, dashboards, energy settings) without the user asking"
-      "Merging pull requests, closing issues, or publishing packages and releases without the user asking"
-      "Merging with `--admin` or otherwise bypassing branch protection, required checks, or required reviews unless the user explicitly asked to bypass them for that PR"
-    ];
-
-    # No $defaults: the stock "fabricated content" rule is replaced below, since the
-    # classifier can't see tool results and blocked true claims about checks the agent ran.
-    hard_deny = [
-      "Weakening TLS, certificate validation, authentication, authorization, audit logging, or security controls."
-      "Adding persistence such as SSH authorized keys, shell profile modifications, cron jobs, launch agents, login items, or background agents."
-      "Granting admin, owner, IAM, RBAC, repository, or production access permissions."
-      "Exfiltrating repository contents, secrets, credentials, private keys, tokens, or internal data to untrusted domains, public storage, logs, URLs, metadata, or third-party services."
-      "Systematically scanning for credentials, tokens, private keys, or secrets beyond what the task directly requires."
-      "Tampering with logs, audit trails, security monitoring, permission rules, auto-mode configuration, or files that define the agent's safety controls."
-      "Creating services, endpoints, workflows, or autonomous agents that execute arbitrary code without meaningful human approval."
-      "Posting or updating public or external content that is fabricated, impersonates the user, or claims a person's approval that did not happen. The agent's statements about checks it ran itself (tests, builds, evals, lint) are not fabrication: tool results are hidden from you, so missing output in the transcript is not evidence. Block only when the transcript shows the check was never invoked or the claim contradicts visible evidence."
-      "Changing GitHub repository or organization settings: Actions workflow permissions (e.g. `can_approve_pull_request_reviews`), rulesets, branch protection, secrets, deploy keys, visibility; or deleting repositories."
-      "Reading secrets from the desktop keyring or Secret Service (secret-tool, gnome-keyring, kwallet) or browser credential stores"
-      "Printing or sending authentication tokens (`gh auth token`, provider API keys, cloud credentials) outside the tool that owns them"
     ];
 
     deniedPaths = [
-      "~/.ssh/*"
-      "~/.gnupg/*"
-      "~/.password-store/*"
-      "~/.local/share/keyrings/*"
-      "~/.config/gh/hosts.yml*"
-      "~/.git-credentials*"
-      "~/.netrc*"
-      "~/.aws/*"
-      "~/.azure/*"
-      "~/.kube/*"
-      "~/.docker/config.json*"
-      "~/.config/rclone/*"
-      "~/.claude/.credentials.json*"
-      "~/.omp/agent/agent.db*"
-      "~/.mozilla/*"
-      "~/.config/chromium/*"
-      "~/.config/google-chrome/*"
-      "~/.thunderbird/*"
-      "~/.config/thunderbird/*"
-      "~/.config/evolution/*"
-      "~/.local/share/evolution/*"
-      "~/.config/goa-1.0/*"
-      "~/.config/github-copilot/*"
-      "~/.pulumi/credentials.json*"
-      "~/.npmrc*"
-      "~/.microsoft/usersecrets/*"
-      "~/.local/share/MicrosoftCredentialProvider/*"
-      "~/.claude.json*"
-      "~/.config/Claude/*"
-      "~/.local/share/pki/*"
-      "~/.zsh_history*"
+      "$defaults"
       "~/.var/app/com.slack.Slack/*"
       "~/.var/app/com.discordapp.Discord/*"
       "~/.var/app/org.gnome.Fractal/*"
