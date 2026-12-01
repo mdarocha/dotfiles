@@ -39,6 +39,11 @@ in
   };
 
   config = mkIf cfg.enable {
+    warnings = lib.optional (config.programs.nixvim.version.release == lib.trivial.release) ''
+      nixvim and nixpkgs are both on release ${lib.trivial.release}; remove
+      `version.enableNixpkgsReleaseCheck = false` from config/neovim/default.nix.
+    '';
+
     programs.nixvim = {
       enable = true;
 
