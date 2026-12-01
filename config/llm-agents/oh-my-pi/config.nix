@@ -92,6 +92,7 @@
   };
   security.enabled = true;
   github.enabled = true;
+  gitlab.enabled = true;
   generate_image.enabled = true;
   edit.autoRepair.enabled = true;
   lsp.diagnosticsOnEdit = true;
