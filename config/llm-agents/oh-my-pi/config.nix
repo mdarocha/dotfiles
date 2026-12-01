@@ -31,9 +31,6 @@
         "github-copilot/claude-haiku-5.5"
       ];
       "anthropic/*" = [ "github-copilot/*" ];
-      # The auto-mode classifier walks the `@smol` chain. Unset, it would fall through to
-      # omp's built-in list (OpenRouter and Gemini models); keep transcripts on named providers.
-      smol = [ "github-copilot/claude-haiku-5.5" ];
       web = [
         "web/exa"
         "web/public"
