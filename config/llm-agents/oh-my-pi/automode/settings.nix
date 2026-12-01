@@ -1,11 +1,16 @@
 # Schema: https://github.com/mdarocha/omp-automode/blob/main/docs/configuration.md
 {
   autoMode = {
+    # The `@smol` role chain (`modelRoles.smol` plus `retry.fallbackChains.smol`, see
+    # ../config.nix). A concrete `provider/model` has no fallback, so an Anthropic 429
+    # with a retry-after of hours failed closed on every action.
+    classifierModel = "@smol";
     classifierReasoningLevel = "low";
     # The calibrated `@judge` (Jev) approves clear cases in ~0.3s and sends the rest to
     # the detailed `@smol` review (~4.5s); it can never block on its own.
     classifierStrategy = "hybrid";
-    # 6 of ~9300 classifications hit the 20s default and failed closed.
+    # 6 of ~9300 classifications hit the 20s default and failed closed. A timed-out model is
+    # retried once, then the walk moves down the `@smol` chain (at most 3x this budget).
     classifierTimeoutMs = 40000;
     # Pasted logs in long sessions push the real authorization out of the 4000 default.
     maxUserTranscriptTokens = 8000;
