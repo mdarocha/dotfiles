@@ -8,3 +8,6 @@ contacted. Logs are in `@dir@`:
 - `sessions.jsonl`: the same data as one JSON record per session.
 
 It only observes: nothing is blocked, and clients that ignore `HTTP(S)_PROXY` are not logged.
+
+Processes that outlive a session (shared background workers) keep using its proxy;
+their traffic is logged in a separate entry marked `(after exit)` / `"after_exit": true`.

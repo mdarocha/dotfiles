@@ -2,6 +2,11 @@
 // hosts it contacted, with counts, to a per-session log. It observes only:
 // HTTPS counts CONNECT tunnels, plain HTTP counts requests, and clients that
 // ignore HTTP(S)_PROXY are not seen.
+//
+// Processes the agent started may outlive it while still using its proxy
+// (shared background workers). If any do, the proxy keeps running in a
+// detached copy of agent-netlog until none is left, and logs what it served
+// in a second entry marked "after exit". Linux only: it scans /proc.
 package main
 
 import (
@@ -20,6 +25,7 @@ import (
 	"path/filepath"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"syscall"
@@ -31,7 +37,12 @@ const (
 	sessionsLog = "sessions.jsonl"
 	timeLayout  = "2006-01-02 15:04:05"
 	dialTimeout = 30 * time.Second
+
+	lingerArg          = "__linger"
+	lingerScanInterval = 10 * time.Second
 )
+
+var proxyVars = []string{"HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "PI_PROXY"}
 
 var loopbackHosts = []string{"localhost", "127.0.0.1", "::1"}
 
@@ -236,13 +247,11 @@ func childEnv(proxyURL string) []string {
 	}
 
 	overrides := map[string]string{
-		"HTTP_PROXY":  proxyURL,
-		"HTTPS_PROXY": proxyURL,
-		"http_proxy":  proxyURL,
-		"https_proxy": proxyURL,
-		"PI_PROXY":    proxyURL,
-		"NO_PROXY":    noProxy,
-		"no_proxy":    noProxy,
+		"NO_PROXY": noProxy,
+		"no_proxy": noProxy,
+	}
+	for _, name := range proxyVars {
+		overrides[name] = proxyURL
 	}
 
 	env := make([]string, 0, len(os.Environ())+len(overrides))
@@ -259,17 +268,22 @@ func childEnv(proxyURL string) []string {
 }
 
 type session struct {
-	Agent string      `json:"agent"`
-	Cwd   string      `json:"cwd"`
-	Start time.Time   `json:"start"`
-	End   time.Time   `json:"end"`
-	Hosts []hostCount `json:"hosts"`
+	Agent     string      `json:"agent"`
+	Cwd       string      `json:"cwd"`
+	Start     time.Time   `json:"start"`
+	End       time.Time   `json:"end"`
+	AfterExit bool        `json:"after_exit,omitempty"`
+	Hosts     []hostCount `json:"hosts"`
 }
 
 func (s session) readable() string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "[session: %s - %s] %s %s\n",
+	fmt.Fprintf(&b, "[session: %s - %s] %s %s",
 		s.Start.Format(timeLayout), s.End.Format(timeLayout), s.Agent, s.Cwd)
+	if s.AfterExit {
+		b.WriteString(" (after exit)")
+	}
+	b.WriteString("\n")
 
 	width := 0
 	for _, h := range s.Hosts {
@@ -325,6 +339,91 @@ func exitCode(waitErr error) int {
 	return exitErr.ExitCode()
 }
 
+// proxyHeld reports whether a process other than this one has proxyURL in
+// one of its proxy variables. Unreadable entries (other users, exited
+// processes) are skipped; without /proc nothing can be held.
+func proxyHeld(proxyURL string) bool {
+	entries, err := os.ReadDir("/proc")
+	if err != nil {
+		return false
+	}
+	self := strconv.Itoa(os.Getpid())
+	for _, e := range entries {
+		pid := e.Name()
+		if pid == self || pid[0] < '0' || pid[0] > '9' {
+			continue
+		}
+		environ, err := os.ReadFile("/proc/" + pid + "/environ")
+		if err != nil {
+			continue
+		}
+		for _, kv := range strings.Split(string(environ), "\x00") {
+			name, value, _ := strings.Cut(kv, "=")
+			if value == proxyURL && slices.Contains(proxyVars, name) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// spawnLinger starts a detached agent-netlog that inherits the listening
+// socket, so the port never stops accepting.
+func spawnLinger(ln net.Listener, logDir, agent, cwd, proxyURL string) error {
+	f, err := ln.(*net.TCPListener).File()
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+
+	cmd := exec.Command("/proc/self/exe", lingerArg, logDir, agent, cwd, proxyURL)
+	cmd.ExtraFiles = []*os.File{f}
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+	if err := cmd.Start(); err != nil {
+		return err
+	}
+	return cmd.Process.Release()
+}
+
+// linger serves the inherited listener (fd 3) until no process holds
+// proxyURL any more, then logs the traffic it saw.
+func linger(logDir, agent, cwd, proxyURL string) int {
+	f := os.NewFile(3, "listener")
+	ln, err := net.FileListener(f)
+	f.Close()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "agent-netlog: linger:", err)
+		return 1
+	}
+	counts := &counter{hosts: map[string]int{}}
+	go newProxy(counts).serve(ln)
+
+	signals := make(chan os.Signal, 1)
+	signal.Notify(signals, syscall.SIGINT, syscall.SIGTERM, syscall.SIGHUP)
+	ticker := time.NewTicker(lingerScanInterval)
+	defer ticker.Stop()
+
+	start := time.Now()
+wait:
+	for {
+		select {
+		case <-signals:
+			break wait
+		case <-ticker.C:
+			if !proxyHeld(proxyURL) {
+				break wait
+			}
+		}
+	}
+	ln.Close()
+
+	s := session{Agent: agent, Cwd: cwd, Start: start, End: time.Now(), AfterExit: true, Hosts: counts.sorted()}
+	if err := s.write(logDir); err != nil {
+		fmt.Fprintln(os.Stderr, "agent-netlog: write log:", err)
+	}
+	return 0
+}
+
 func run(logDir, agent string, argv []string) int {
 	counts := &counter{hosts: map[string]int{}}
 
@@ -336,9 +435,10 @@ func run(logDir, agent string, argv []string) int {
 	defer ln.Close()
 	go newProxy(counts).serve(ln)
 
+	proxyURL := "http://" + ln.Addr().String()
 	cmd := exec.Command(argv[0], argv[1:]...)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
-	cmd.Env = childEnv("http://" + ln.Addr().String())
+	cmd.Env = childEnv(proxyURL)
 
 	// Terminal SIGINT/SIGQUIT already reach the agent via the process group.
 	signals := make(chan os.Signal, 4)
@@ -363,10 +463,18 @@ func run(logDir, agent string, argv []string) int {
 	if err := s.write(logDir); err != nil {
 		fmt.Fprintln(os.Stderr, "agent-netlog: write log:", err)
 	}
+	if proxyHeld(proxyURL) {
+		if err := spawnLinger(ln, logDir, agent, cwd, proxyURL); err != nil {
+			fmt.Fprintln(os.Stderr, "agent-netlog: linger:", err)
+		}
+	}
 	return exitCode(waitErr)
 }
 
 func main() {
+	if len(os.Args) == 6 && os.Args[1] == lingerArg {
+		os.Exit(linger(os.Args[2], os.Args[3], os.Args[4], os.Args[5]))
+	}
 	if len(os.Args) < 4 {
 		fmt.Fprintln(os.Stderr, "usage: agent-netlog <log-dir> <agent-name> <program> [args...]")
 		os.Exit(2)
