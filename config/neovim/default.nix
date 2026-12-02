@@ -39,17 +39,8 @@ in
   };
 
   config = mkIf cfg.enable {
-    warnings = lib.optional (config.programs.nixvim.version.release == lib.trivial.release) ''
-      nixvim and nixpkgs are both on release ${lib.trivial.release}; remove
-      `version.enableNixpkgsReleaseCheck = false` from config/neovim/default.nix.
-    '';
-
     programs.nixvim = {
       enable = true;
-
-      # nixpkgs-unstable moves to the next release before nixvim main does,
-      # and the nixvim check fails on the resulting version warning.
-      version.enableNixpkgsReleaseCheck = false;
 
       # Import order is the order of each module's Lua in init.lua.
       imports = [
