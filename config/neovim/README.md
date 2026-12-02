@@ -130,7 +130,7 @@ editor window exits Neovim.
 | `gri` | Go to implementation |
 | `grt` | Go to type definition |
 | `gO` | Document symbols |
-| `K`, `<C-k>` | Diagnostics on the current line, otherwise hover documentation |
+| `K`, `<C-k>` | Hover documentation, preceded by diagnostics on the current line |
 | `<C-k>` (Insert) | Signature help |
 | `<A-CR>` | Code actions |
 | `<leader>r` | Rename symbol |
