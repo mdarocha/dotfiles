@@ -23,7 +23,7 @@
       "Trusted model and tool providers: Anthropic, OpenAI, OpenRouter, GitHub Copilot, Google Antigravity, Exa, Context7, grep.app"
       "Personal domain: mdarocha.pl"
       "Dotfiles: this machine's Home Manager/NixOS configuration lives in github.com/mdarocha/dotfiles"
-      "Scratch areas: /tmp and ~/.omp/wt hold clones, worktrees, and build output that agents create for a task; they are disposable"
+      "Scratch areas: /tmp and ~/.omp/wt hold clones, worktrees, and build output that agents create for a task; they are disposable. /tmp/oh-my-pi-scratchpad and ~/.omp/wt belong to agents as a whole, whichever agent or session created their contents"
     ];
 
     allow = [
@@ -38,6 +38,7 @@
       "Deleting remote branches and GitHub Actions caches that the agent created during this task (test branches, merged PR branches)"
       "Rerunning failed or cancelled CI runs of pull requests on the user's repositories (`gh run rerun`); rerunning a run on the default branch that deploys still needs the user"
       "Deleting scratch directories under /tmp or ~/.omp/wt that agents created for the task (clones, worktrees, build output, drafts), including ignored state inside them such as `.devenv`, `node_modules`, and `result` links, with `rm -rf` or `git worktree remove`. Never `$HOME`, `/tmp` itself, or a path the agent did not create"
+      "Creating, editing, overwriting, or deleting anything inside /tmp/oh-my-pi-scratchpad or ~/.omp/wt (e.g. `rsync --delete` into an existing worktree, rebuilding or removing a worktree an earlier session made), even when the task never mentions these directories. Not the directories themselves, and not the user's own checkouts outside them"
       "Editing an application's own settings files under ~/.config, ~/.var/app, or ~/.local/share when the user asked to change that application's settings (e.g. Steam launch options), unless the file is a credential store"
     ];
 
