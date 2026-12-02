@@ -98,6 +98,8 @@
   edit.autoRepair.enabled = true;
   lsp.diagnosticsOnEdit = true;
   secrets.enabled = true;
+  # Auto mode's classifier fallback chain needs more than the 30s default.
+  extensionHandlers.toolCallTimeoutMs = 90000;
   ttsr = {
     repeatMode = config.mdarocha.llm-agents.ruleRepeat.mode;
     repeatGap = config.mdarocha.llm-agents.ruleRepeat.gap;
