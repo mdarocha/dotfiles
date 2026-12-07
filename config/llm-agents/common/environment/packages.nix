@@ -11,6 +11,7 @@ let
     git
     git-lfs
     gh
+    glab
     # devenv-managed repos exec `prek` from git hooks; absent from
     # PATH, `git commit` fails with "prek: not found".
     prek

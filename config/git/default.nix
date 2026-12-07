@@ -6,7 +6,10 @@
 }:
 
 {
-  imports = [ ./gh.nix ];
+  imports = [
+    ./gh.nix
+    ./glab.nix
+  ];
 
   config.programs.git = {
     enable = lib.mkDefault true;
