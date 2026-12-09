@@ -153,7 +153,7 @@
   stream.serverUrl = "http://localhost";
   dev.autoqa = false;
 
-  # omp config audit decisions (see .omp/commands/omp-config-audit.md)
+  # omp config audit decisions (see the omp-config skill)
   # These comments are durable audit state; future runs must preserve them.
   # - modelRoles.{default,smol,slow,plan,task,commit,advisor,vision}: intentionally left unmanaged; skip in future audits.
   # - power.sleepPrevention: intentionally left unmanaged; skip in future audits.
