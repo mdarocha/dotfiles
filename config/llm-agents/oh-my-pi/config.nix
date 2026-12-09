@@ -52,6 +52,7 @@
   };
   btw.inject = true;
   doubleEscapeAction = "tree";
+  input.confirmInterrupt = true;
   startup.checkUpdate = false;
   setupVersion = 3;
   marketplace.autoUpdate = "off";
@@ -164,5 +165,13 @@
   # - retry.fallbackChains.dictation: intentionally left unmanaged; skip in future audits.
   # - eval.tools.enabled: declined as a new setting; skip in future audits.
   # - auth.encrypt: declined as a new setting; skip in future audits.
+  # - input.confirmClear: declined as a new setting; skip in future audits.
+  # - input.confirmExit: declined as a new setting; skip in future audits.
+  # - task.pendingJobs: declined as a new setting; skip in future audits.
+  # - task.peerMessaging: declined as a new setting; skip in future audits.
+  # - usage.refreshInterval: declined as a new setting; skip in future audits.
+  # - lsp.projectConfig: declined as a new setting; skip in future audits.
+  # - lsp.localBinaries: declined as a new setting; skip in future audits.
+  # - lsp.workspaceDiagnostics: declined as a new setting; skip in future audits.
 
 }
