@@ -45,7 +45,6 @@ in
         prose-check = ./skills/prose-check;
         browser-gpu = ./skills/browser-gpu;
         verify = ./skills/verify;
-        omp-config = ./skills/omp-config;
         simplify = ./skills/simplify;
         pdf = "${inputs.anthropics-skills}/skills/pdf";
         docx = "${inputs.anthropics-skills}/skills/docx";
