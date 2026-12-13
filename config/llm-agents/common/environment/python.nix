@@ -38,6 +38,9 @@ let
     "beautifulsoup4"
     "trafilatura"
 
+    # Browser TLS fingerprints for sites that block python-requests
+    "curl-cffi"
+
     # Binary analysis (omp's Ghidra backend)
     "pyghidra"
 
