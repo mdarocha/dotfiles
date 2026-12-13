@@ -85,12 +85,6 @@
     injectionTokenLimit = 2500;
   };
 
-  # tools
-  tools = {
-    artifactSpillThreshold = 10;
-    artifactTailBytes = 2.5;
-    artifactHeadBytes = 2.5;
-  };
   security.enabled = true;
   github.enabled = true;
   gitlab.enabled = true;
