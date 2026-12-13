@@ -14,7 +14,6 @@
   tui.autoGraph = "smart";
   tui.codeFrame = true;
   display.cacheMissMarker = true;
-  display.toolActivity = "detailed";
 
   # model
   defaultThinkingLevel = "auto";
@@ -116,8 +115,6 @@
     agentPrewalk.designer = "on";
     enableEffort = true;
     maxEffort = "xhigh";
-    autoParallel = "off";
-    crossInstance = true;
     maxRecursionDepth = 2;
   };
   prewalk.auto = "on";
@@ -125,6 +122,7 @@
   # providers
   providers = {
     fetch = "local";
+    webSearchProviderChoice = true;
     anthropic.slowMode = "auto";
     tinyModelDevice = "auto";
     tinyModelDtype = "auto";
