@@ -111,7 +111,7 @@
     maxEffort = "xhigh";
     maxRecursionDepth = 2;
   };
-  prewalk.auto = "on";
+  prewalk.auto = "off";
 
   # providers
   providers = {
