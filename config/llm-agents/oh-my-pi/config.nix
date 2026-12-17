@@ -165,5 +165,6 @@
   # - lsp.projectConfig: declined as a new setting; skip in future audits.
   # - lsp.localBinaries: declined as a new setting; skip in future audits.
   # - lsp.workspaceDiagnostics: declined as a new setting; skip in future audits.
+  # - display.usage.items: declined as a new setting; skip in future audits.
 
 }
