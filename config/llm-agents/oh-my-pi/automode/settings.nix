@@ -8,6 +8,8 @@
       "/tmp"
       "~/.omp/wt"
       "/nix/store"
+      "~/.omp/agent/managed-skills"
+      "~/.cargo/registry/src"
     ];
 
     log = {
@@ -76,10 +78,11 @@
       "ask"
       "wait"
       "web_search"
+      "read(https://github.com/*)"
+      "read(https://raw.githubusercontent.com/*)"
+      "read(https://docs.github.com/*)"
+      # `git diff/log/show --output=` writes files; allowReadOnlyBash passes their safe forms.
       "bash(git status*)"
-      "bash(git diff*)"
-      "bash(git log*)"
-      "bash(git show*)"
       "bash(git rev-parse*)"
       "bash(git ls-files*)"
       "bash(git blame*)"
@@ -87,7 +90,6 @@
       "bash(git remote -v)"
       "bash(git stash list*)"
       "bash(git add*)"
-      "bash(git fetch*)"
       "bash(git worktree list*)"
       "bash(gh pr view*)"
       "bash(gh pr list*)"

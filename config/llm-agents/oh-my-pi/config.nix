@@ -11,7 +11,6 @@
   tui.textSizing = true;
   tui.vimMode = true;
   tui.vimYankToClipboard = true;
-  tui.autoGraph = "smart";
   tui.codeFrame = true;
   display.cacheMissMarker = true;
 
@@ -23,7 +22,6 @@
     tiny = "local/lfm2.5-230m:off";
     memory = "anthropic/claude-haiku-5-5";
     web = "web/hosted";
-    judge = "openrouter/~typesafe/jev-latest";
   };
   retry = {
     fallbackChains = {
@@ -31,6 +29,9 @@
         "openai-codex/gpt-6-luna"
         "github-copilot/claude-haiku-5.5"
       ];
+      # The wildcard keeps the id and lands on Copilot's 328K rows; the -1m rows are the same model and price.
+      "anthropic/claude-sonnet-5-5" = [ "github-copilot/claude-sonnet-5.5-1m" ];
+      "anthropic/claude-opus-5-5" = [ "github-copilot/claude-opus-5.5-1m" ];
       "anthropic/*" = [ "github-copilot/*" ];
       web = [
         "web/exa"
@@ -87,8 +88,8 @@
     recallRelevance = "auto";
     # Polish content in several projects; "en" embeddings recall it poorly.
     embeddingVariant = "multilingual";
-    retainEveryNTurns = 8;
-    recallLimit = 5;
+    # e5 scores unrelated stored memories 0.71-0.85 against each other, so the 0.65 default floor filters nothing.
+    denseMinCosine = 0.8;
     injectionTokenLimit = 2500;
   };
 
@@ -161,6 +162,7 @@
   # - stt.submitTrigger: intentionally left unmanaged; skip in future audits.
   # - modelRoles.dictation: intentionally left unmanaged; skip in future audits.
   # - modelRoles.speech: intentionally left unmanaged; skip in future audits.
+  # - modelRoles.judge: intentionally left unmanaged; skip in future audits.
   # - retry.fallbackChains.dictation: intentionally left unmanaged; skip in future audits.
   # - eval.tools.enabled: declined as a new setting; skip in future audits.
   # - auth.encrypt: declined as a new setting; skip in future audits.
