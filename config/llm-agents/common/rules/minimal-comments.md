@@ -25,13 +25,6 @@ globs:
 ---
 
 You added or changed a code comment. Re-read § Comments in your global instructions and apply it
-to the comment prose in this edit. Preserve existing comments unless the change
-makes them false or redundant.
-
-Cut each comment to the shortest form that still reads clearly; one line by
-default. Drop lead-ins, restated code, and padding.
-
-Then load the `prose-check` skill (skip if already loaded this session) and run it over that
-prose. Keep the technical meaning and any useful context.
-Do this now, in the same turn.
-
+to this edit now, in the same turn: cut each comment to the shortest form that keeps the
+technical meaning, one line by default, and preserve existing comments unless the change makes
+them false or redundant.

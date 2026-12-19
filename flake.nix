@@ -30,11 +30,6 @@
       flake = false;
     };
 
-    humanizer = {
-      url = "github:blader/humanizer";
-      flake = false;
-    };
-
     anthropics-skills = {
       url = "github:anthropics/skills";
       flake = false;

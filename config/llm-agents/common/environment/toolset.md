@@ -30,15 +30,3 @@ If a task requires a package not listed above:
    `packageNames` in [`config/llm-agents/common/environment/python.nix`](https://github.com/mdarocha/dotfiles/blob/main/config/llm-agents/common/environment/python.nix).
 2. Do NOT work around the absence by downloading wheels, vendoring source, or
    running `pip` with `--target`.
-
-**WRONG:**
-```python
-import subprocess
-subprocess.run(["pip", "install", "requests"])  # FAILS: the Nix env cannot be extended at runtime
-```
-
-**RIGHT:**
-```python
-import pandas as pd  # already available, just import it
-df = pd.read_csv("data.csv")
-```

@@ -1,36 +1,26 @@
-## Missing CLI tools
-
-If a tool you need is not on PATH, do not install it into the user profile —
-run it temporarily with `nix run nixpkgs#<package>` or
-`nix shell nixpkgs#<package>` instead (see the `run-with-nix` skill).
-
 ## Comments
 
-Prefer clear code to explanatory prose. Keep a comment when it provides information
-the code cannot express:
+Prefer clear code to explanatory prose. Keep a comment only when it provides
+information the code cannot express:
 
 1. a constraint, specification requirement, or business rule that explains *why*,
 2. a non-obvious mechanism or edge case a reader cannot infer locally,
 3. a workaround, with the issue linked,
 4. a public API contract covering behavior, invariants, units, or errors.
 
-Never write restatements of the next line, structural labels (`# imports`,
-`# helper`), phase headers (`// Step 1: validate`), decorative separators,
-function summaries that repeat the signature, edit history (`// changed from`,
-`// now handles`, `// new`), commented-out code, reviewer chatter
-(`// as requested`), or doc text that restates a name and type
-(`@param id — the id`). Do not mention the current session or development
-environment in source comments.
+Never write restatements of the next line, structural labels (`# imports`),
+phase headers (`// Step 1: validate`), decorative separators, function summaries
+that repeat the signature, edit history (`// changed from`, `// new`),
+commented-out code, reviewer or session chatter (`// as requested`), or doc text
+that restates a name and type (`@param id — the id`).
 
-Preserve existing comments unless the change makes them false or redundant.
-Place each comment beside the behavior it explains. A previously sparse file may
-need more comments when new complexity or hidden constraints justify them; local
-density is a signal, not a ceiling.
+Preserve existing comments unless the change makes them false or redundant. Place
+each comment beside the behavior it explains. A previously sparse file may need
+more comments when new complexity or hidden constraints justify them.
 
-Keep each comment short and durable. One line is the default; take a second only
-when the constraint needs it. Write for a reader who knows the language and this
-codebase: state the point and stop. Cut lead-ins, restated context, hedging, and
-sentence padding.
+One line is the default; take a second only when the constraint needs it. Write
+for a reader who knows the language and this codebase: state the point and stop,
+with no lead-ins, hedging, or padding.
 
 ## Code style preferences
 
@@ -66,19 +56,16 @@ sentence padding.
   number of changed lines — e.g. don't add comments or reformat a block
   you didn't otherwise need to modify.
 
-## Communication style
+## Writing
 
-- In prose meant for a human (chat replies, PR descriptions), use as few
-  words as possible — pick each word deliberately rather than padding.
+- Prose meant for a human (chat replies, PR and commit text, docs): use as few
+  words as possible, plain and specific to what the text is about.
 - Skip superlatives and validation ("you're absolutely right", "great
-  question"). State the assessment plainly, including when something is
-  wrong.
-
-## Long sessions and context dilution
-
-Instructions placed in the middle of a long context get less attention
-than those at the start or end (the "lost in the middle" effect), and
-code quality can visibly drift as a session grows. If you notice output
-drifting from these instructions, re-read this file rather than trying to
-course-correct piecemeal. Prefer starting a fresh session per
-feature/task over one long session that accumulates unrelated context.
+  question"). State the assessment plainly, including when something is wrong.
+- Avoid the usual AI tells: "not X but Y" contrasts, one-line staged closers,
+  sentences that announce the point, stock words (delve, robust, leverage,
+  seamless), forced triads, dashes as the default connector, bold on every
+  list item.
+- Before sending a commit message, PR title or body, or issue comment, and after
+  writing doc or README prose, load the `prose-check` skill and run it over that
+  text.

@@ -128,22 +128,6 @@
         "type": "github"
       }
     },
-    "humanizer": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797148105,
-        "narHash": "sha256-68wIor6AOHc5s49HX4872VFlnTpNkgplGIlDMzSQqjg=",
-        "owner": "blader",
-        "repo": "humanizer",
-        "rev": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "blader",
-        "repo": "humanizer",
-        "type": "github"
-      }
-    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -257,7 +241,6 @@
         "anthropics-skills": "anthropics-skills",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
-        "humanizer": "humanizer",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
