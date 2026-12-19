@@ -18,10 +18,12 @@
   # model
   defaultThinkingLevel = "auto";
   hideThinkingBlock = true;
+  thinkingProgressUpdates = true;
   modelRoles = {
     tiny = "local/lfm2.5-230m:off";
     memory = "anthropic/claude-haiku-5-5";
     web = "web/hosted";
+    judge = "openrouter/~typesafe/jev-latest";
   };
   retry = {
     fallbackChains = {
@@ -34,6 +36,10 @@
         "web/exa"
         "web/public"
       ];
+      judge = [
+        "github-copilot/gpt-6-luna-decisions"
+        "github-copilot/microsoft-decision-1-1"
+      ];
     };
     usageAwareFallback = true;
     usageReservePct = 5;
@@ -44,13 +50,14 @@
   # interaction
   steeringMode = "all";
   followUpMode = "all";
-  treeFilterMode = "no-tools";
   gc = {
     strip = true;
     stripAfterDays = 90;
   };
   btw.inject = true;
   doubleEscapeAction = "tree";
+  title.refreshAfterPrompts = 3;
+  todo.midRunNudges = "backoff";
   input.confirmInterrupt = true;
   startup.checkUpdate = false;
   setupVersion = 3;
@@ -108,7 +115,7 @@
     eager = "preferred";
     agentPrewalk.designer = "on";
     enableEffort = true;
-    maxEffort = "xhigh";
+    maxEffort = "high";
     maxRecursionDepth = 2;
   };
   prewalk.auto = "off";
@@ -166,5 +173,7 @@
   # - lsp.localBinaries: declined as a new setting; skip in future audits.
   # - lsp.workspaceDiagnostics: declined as a new setting; skip in future audits.
   # - display.usage.items: declined as a new setting; skip in future audits.
+  # - steeringTarget: declined as a new setting; skip in future audits.
+  # - tools.textToolCalls: declined as a new setting; skip in future audits.
 
 }
