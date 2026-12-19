@@ -7,6 +7,6 @@ scope: ["tool:bash", "tool:grep", "tool:glob"]
 
 Do not search `/nix/store` for source files belonging to a flake input. Instead:
 1. Look up the input's `rev` and `owner/repo` from `flake.lock`.
-2. Read files directly from GitHub: `https://raw.githubusercontent.com/<owner>/<repo>/<rev>/path/to/file.nix`.
+2. Read the file from GitHub at that rev: the `github` tool's `file_read` where available, otherwise `gh api` or `https://raw.githubusercontent.com/<owner>/<repo>/<rev>/path/to/file.nix`.
 
 Searching `/nix/store` is slow (the store may not be populated), fragile (paths are content-addressed and change), and unnecessary when the source is on GitHub.

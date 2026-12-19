@@ -6,6 +6,7 @@ let
   packageNames = [
     "ipykernel"
     "jupyter_kernel_gateway"
+    "debugpy"
 
     # PDF skill
     "pypdf"

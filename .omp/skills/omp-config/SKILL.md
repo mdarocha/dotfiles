@@ -70,7 +70,7 @@ It prints the last commit that touched `config.nix` and the omp version pinned a
 
 ### 2. What's new since the baseline
 
-Read the upstream changelog between the two versions: `packages/coding-agent/CHANGELOG.md` in `can1357/oh-my-pi`, fetched at the pinned tag (`https://raw.githubusercontent.com/can1357/oh-my-pi/v<version>/packages/coding-agent/CHANGELOG.md`). Never read `main`; it may be ahead of what is deployed.
+Read the upstream changelog between the two versions: `packages/coding-agent/CHANGELOG.md` in `can1357/oh-my-pi` at the pinned tag `v<version>`, with the `github` tool's `file_read` (line ranges keep it short). Never read `main`; it may be ahead of what is deployed.
 
 From the entries after the baseline version, collect:
 

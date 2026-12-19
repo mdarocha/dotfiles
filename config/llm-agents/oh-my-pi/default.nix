@@ -49,18 +49,10 @@ let
   ompSpecificInstructions = ''
     ## Git worktrees
 
-    If you create git worktrees, always use the `~/.omp/wt` folder (the
-    same folder the built-in `github` tool's `pr_checkout` op uses).
-
-    Name each worktree directory `<slug>-<repo-hash>`, matching that same
-    built-in convention (`<pr-number>-<repo-hash>`):
-    - `<slug>`: a short, descriptive identifier for the work (issue/PR
-      number, ticket id, or a brief kebab-case task descriptor) — not the
-      branch name verbatim.
-    - `<repo-hash>`: a 7-hex-character digest of the repository root path
-      (e.g. `git rev-parse --show-toplevel | sha1sum | cut -c1-7`), so
-      worktrees from different repos never collide inside the shared
-      `~/.omp/wt` folder.
+    Create git worktrees under `~/.omp/wt` as `<slug>-<repo-hash>`, the
+    layout `/wt`, `pr_checkout` and task isolation use. `<slug>` is a short
+    kebab-case task or issue id. `<repo-hash>` is the hash omp itself uses:
+    `bun -e 'console.log(Bun.hash(process.argv[1]).toString(16).padStart(16,"0").slice(-7))' "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`
   '';
 in
 {

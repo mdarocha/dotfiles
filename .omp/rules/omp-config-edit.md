@@ -4,6 +4,7 @@ description: "Load the omp-config skill when editing the omp settings files"
 condition: ["(?m)\\S"]
 scope: ["tool:edit", "tool:write", "tool:ast_edit"]
 interruptMode: never
+repeatMode: once
 globs:
   - "**/llm-agents/oh-my-pi/config.nix"
   - "**/.omp/agent/config.yml"

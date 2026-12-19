@@ -31,7 +31,7 @@ in
           preExec ? "",
         }:
         pkgs.writeShellScriptBin name ''
-          export PATH="${lib.makeBinPath environment.path}:$PATH"
+          export PATH="${lib.makeBinPath (environment.path ++ environment.extraPath)}:$PATH"
           ${lib.concatStringsSep "\n" (
             lib.mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}") environment.env
           )}

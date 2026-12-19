@@ -32,6 +32,13 @@ let
     file
     procps
     ghidra
+    sqlite
+    shellcheck
+
+    # Debug adapters (DAP)
+    lldb
+    delve
+    vscode-js-debug
 
     # PDF/office skills: CLI tools for document processing
     poppler-utils
@@ -48,11 +55,14 @@ let
     # Python
     pythonEnv
     pyright
+    ruff
 
     # Node.js / JavaScript / TypeScript
     nodejs
     bun
     typescript-language-server
+    bash-language-server
+    yaml-language-server
 
     # Rust
     cargo

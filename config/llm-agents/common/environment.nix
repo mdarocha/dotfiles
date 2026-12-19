@@ -35,6 +35,12 @@ in
       description = "Packages placed on PATH for every configured coding agent.";
     };
 
+    extraPath = mkOption {
+      type = types.listOf types.package;
+      default = [ ];
+      description = "Additional packages appended to `path` on PATH, for per-host additions (`path` itself cannot be extended).";
+    };
+
     env = mkOption {
       type = types.attrsOf types.str;
       default = {
@@ -45,6 +51,7 @@ in
         CHROME_BIN = "${chromium}/bin/chromium";
         PUPPETEER_EXECUTABLE_PATH = "${chromium}/bin/chromium";
         PUPPETEER_SKIP_DOWNLOAD = "true";
+        JS_DEBUG_DAP_SERVER = "${pkgs.vscode-js-debug}/lib/node_modules/js-debug/dist/src/dapDebugServer.js";
       };
       description = "Environment variables exported alongside `path` for every configured coding agent.";
     };
