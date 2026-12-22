@@ -58,5 +58,3 @@ Remove AI writing tells without changing what the text says. Work from the text 
 - Quotations, titles, proper names, and passages that discuss a phrase rather than use it.
 - Voice: specific details, first-person choices, asides, and stated uncertainty.
 - Commands, code, paths, and link targets.
-
-For worked before-and-after examples, read the `humanizer` skill.

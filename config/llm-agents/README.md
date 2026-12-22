@@ -17,7 +17,9 @@ adds the configuration on top.
 The shared pieces live in `common/`:
 
 - `instructions.md` is installed as each agent's global instructions file
-  (`CLAUDE.md`, `AGENTS.md`, and so on).
+  (`CLAUDE.md`, `AGENTS.md`, and so on). Its Comments and Writing sections hold the
+  prose policy for every agent. The scratchpad, environment, and network-log text is
+  appended to it, and oh-my-pi adds its own block.
 - `environment/` defines the packages on the agent's `PATH`, a Python environment,
   and a Chromium build. The agent is told what's available, so it doesn't try to
   install things.
@@ -25,8 +27,16 @@ The shared pieces live in `common/`:
   agent's skills directory.
 - `rules/` holds short rules that fire when the agent does something that matches,
   like editing a doc file. oh-my-pi supports them natively, and Claude Code gets them
-  through a hook. A rule with a `question` fires in oh-my-pi only when a judge model
-  answers yes; the hook can't ask, so it fires on the `condition` match alone.
+  through a hook. Copilot and Cursor get no rules. A rule with a `question` fires in
+  oh-my-pi only when its `judge` role answers yes (`ttsr.judge: auto` needs a native
+  judge model such as TypeSafe jev); the hook can't ask, so it fires on the
+  `condition` match alone.
+- Readable text is covered in three layers. The Writing and Comments sections of
+  `instructions.md` always apply, which is all Copilot and Cursor get. The
+  `prose-check` skill holds the detailed list of AI writing tells. Three rules load
+  it or the Comments section at the moment it matters: `markdown-prose-humanize`
+  (doc edits), `prose-humanize-vcs` (commit and PR text), and `minimal-comments`
+  (code comments).
 - Each agent's binary is a small wrapper (`agent-wrapper.nix`) that runs it behind a
   local proxy (`network-log/`). When a session ends, the hosts it contacted are
   appended to `~/<agent home>/network-log/`, for example

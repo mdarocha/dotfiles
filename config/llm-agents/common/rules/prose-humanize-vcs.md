@@ -10,5 +10,4 @@ interruptMode: tool-only
 ---
 
 A commit message or PR title/body is prose the user reads. Before sending it, load the
-`prose-check` skill (skip if already loaded this session) and check the text against it. Keep
-it plain and specific to what actually changed.
+`prose-check` skill (skip if already loaded this session) and run it over the text.

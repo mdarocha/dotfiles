@@ -14,14 +14,6 @@ globs:
   - "*.{md,mdx,markdown,txt}"
 ---
 
-You just wrote or edited prose in a doc file. Before moving on, load the `prose-check` skill
-(skip if already loaded this session) and run it over the lines you just added or changed in
-this file.
-
-Watch especially for the patterns that keep surviving a first draft here: a mechanical
-bold label on every list item, a "no X/Y/Z" aside naming tools nobody asked about, a
-not-X-but-Y contrast, a staged run-up before the actual point, or a stock AI word. If
-none of that applies, say so and move on — this is not a license to rewrite prose that
-is already plain.
-
-Do the pass now, in this same turn, not after the user points it out.
+You just wrote or edited prose in a doc file. Load the `prose-check` skill (skip if already
+loaded this session) and run it over the lines you added or changed, now, in this same turn.
+If nothing in it needs fixing, say so and move on; plain prose stays as it is.
