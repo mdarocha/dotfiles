@@ -18,5 +18,11 @@
     '';
   };
 
-  programs.man.enable = false; # saves some space
+  # containers have no GPU to provide drivers for
+  targets.genericLinux.gpu.enable = false;
+
+  programs = {
+    man.enable = false; # saves some space
+    zsh.enableVteIntegration = false; # pulls in GTK
+  };
 }

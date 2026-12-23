@@ -7,6 +7,16 @@ final: prev: {
 
   gh-actions-lock = final.callPackage ./gh-actions-lock.nix { };
 
+  # nixpkgs bundles every language by default, which takes about 1 GiB
+  tesseract = prev.tesseract.override {
+    enableLanguages = [
+      "eng"
+      "pol"
+      "osd"
+      "fra" # required by pytesseract's test suite
+    ];
+  };
+
   zsh-history-substring-search = prev.zsh-history-substring-search.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
       (final.writeText "history-search-preserve-highlights.patch" ''

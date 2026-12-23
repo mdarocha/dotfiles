@@ -40,7 +40,7 @@ in
         highlight = "fg=#586e75";
       };
       historySubstringSearch.enable = true;
-      enableVteIntegration = true;
+      enableVteIntegration = lib.mkDefault true;
 
       dotDir = "${config.xdg.configHome}/zsh";
 
