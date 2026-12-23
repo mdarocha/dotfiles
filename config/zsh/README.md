@@ -48,6 +48,11 @@ auto-`direnv allow` any `.envrc` found on shell start — this trusts arbitrary
 `.envrc` files without prompting, so only enable it on machines/directories
 you already trust.
 
+[direnv-instant](https://github.com/Mic92/direnv-instant) is deliberately not
+used. It only loads in the background inside a multiplexer or a terminal it can
+split (tmux, zellij, WezTerm, kitty); in Ghostty it blocks like plain direnv.
+See [#188](https://github.com/mdarocha/dotfiles/issues/188).
+
 ## `command-not-found` via nix-index
 
 Instead of nixpkgs' `programs.command-not-found` (a periodic snapshot the
