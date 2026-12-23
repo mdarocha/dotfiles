@@ -103,7 +103,6 @@
   # Auto mode's classifier fallback chain needs more than the 30s default.
   extensionHandlers.toolCallTimeoutMs = 90000;
   # Lets auto mode show "checking" and "blocked" on the tool calls themselves.
-  # TODO: no effect until the omp-automode input includes mdarocha/omp-automode#47; drop this TODO then.
   extensionRenderers.transcriptPresenters = true;
   ttsr = {
     repeatMode = config.mdarocha.llm-agents.ruleRepeat.mode;

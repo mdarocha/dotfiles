@@ -59,8 +59,7 @@
   };
 
   permissions = {
-    # Subagents forward `ask` to the main session's UI (25s to answer, then blocked).
-    # TODO: drop the 25s limit from this comment once the omp-automode input includes mdarocha/omp-automode#46.
+    # Subagents forward `ask` to the main session's UI, which waits for an answer (see `askTimeoutSeconds`).
     ask = [
       "bash(sudo *)"
       "bash(git push -f*)"
