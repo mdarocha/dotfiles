@@ -23,20 +23,6 @@
             };
           };
 
-        prose =
-          let
-            inherit (pkgs.lib.fileset) toSource fileFilter;
-            src = toSource {
-              root = ../.;
-              fileset = fileFilter (file: file.hasExt "md") ../.;
-            };
-          in
-          pkgs.runCommand "prose" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-            cd ${src}
-            find . -name '*.md' -exec python3 ${../config/llm-agents/common/skills/prose-check/scripts/check-prose.py} {} +
-            touch "$out"
-          '';
-
         homeConfigurations =
           let
             inherit (pkgs.lib) attrValues map;

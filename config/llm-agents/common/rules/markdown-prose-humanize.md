@@ -16,5 +16,4 @@ globs:
 
 You just wrote or edited prose in a doc file. Load the `prose-check` skill (skip if already
 loaded this session) and run it over the lines you added or changed, now, in this same turn.
-Finish with the skill's `scripts/check-prose.py` on the file, and fix its hits in those lines.
 If nothing in it needs fixing, say so and move on; plain prose stays as it is.

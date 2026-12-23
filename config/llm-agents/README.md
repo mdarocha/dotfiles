@@ -33,11 +33,11 @@ The shared pieces live in `common/`:
   `condition` match alone.
 - Readable text is covered in three layers. The Writing and Comments sections of
   `instructions.md` always apply, which is all Copilot and Cursor get. The
-  `prose-check` skill holds the detailed list of AI writing tells, and its
-  `scripts/check-prose.py` fails on stock words and phrases. `nix flake check` runs
-  that script over every Markdown file in this repo. Three rules load the skill or the
-  Comments section at the moment it matters: `markdown-prose-humanize` (doc edits),
-  `prose-humanize-vcs` (commit and PR text), and `minimal-comments` (code comments).
+  `prose-check` skill holds the detailed list of AI writing tells, plus a script that
+  catches the ones with a fixed pattern after the agent's own read. Three rules load
+  it or the Comments section at the moment it matters: `markdown-prose-humanize`
+  (doc edits), `prose-humanize-vcs` (commit and PR text), and `minimal-comments`
+  (code comments).
 - Each agent's binary is a small wrapper (`agent-wrapper.nix`) that runs it behind a
   local proxy (`network-log/`). When a session ends, the hosts it contacted are
   appended to `~/<agent home>/network-log/`, for example
