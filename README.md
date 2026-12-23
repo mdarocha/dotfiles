@@ -42,17 +42,8 @@ The script will:
 
 ## Applying changes
 
-The development shell loads through [direnv](https://direnv.net/), or with `nix develop`.
-Inside it, run:
+Run `apply` in the development shell (direnv or `nix develop`). It ends with a changelog of what changed.
 
-```bash
-$ apply
-```
-
-It activates the configuration matching the current environment, then shows a changelog against
-the previous generation: updated flake inputs, package versions and options set in this repository,
-with links to upstream changelogs and diffs.
-     
 ## Configurations
 
 The `flake.nix` file contains several configurations, depending on what environment we
