@@ -59,7 +59,7 @@
   };
 
   permissions = {
-    # Subagents forward `ask` to the main session's UI (25s to answer, then blocked).
+    # Subagents forward `ask` to the main session's UI, which waits for an answer (see `askTimeoutSeconds`).
     ask = [
       "bash(sudo *)"
       "bash(git push -f*)"

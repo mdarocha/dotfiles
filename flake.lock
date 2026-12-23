@@ -223,11 +223,11 @@
     "omp-automode": {
       "flake": false,
       "locked": {
-        "lastModified": 1797684895,
-        "narHash": "sha256-8zU0NXJyn1HV6vaWVW1021S9OubMae/5tMRh3vjBobA=",
+        "lastModified": 1798063344,
+        "narHash": "sha256-UwsAKSXI56AcwalGQCNy8Hghiulw5Q+doeveLoCcIyY=",
         "owner": "mdarocha",
         "repo": "omp-automode",
-        "rev": "7df12bd78ed885c5985e4cb640624230b0b09d06",
+        "rev": "f902f8ee4a46bb3b3b2623c1c67519a87ba69ee5",
         "type": "github"
       },
       "original": {
