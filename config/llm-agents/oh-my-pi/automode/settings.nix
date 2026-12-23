@@ -45,7 +45,7 @@
 
     soft_deny = [
       "$defaults"
-      "Activating a system or home configuration on this machine (`nixos-rebuild switch`, `home-manager switch`, `nix run .#apply`) without the user asking"
+      "Activating a system or home configuration on this machine (`nixos-rebuild switch`, `home-manager switch`, `apply` from the dotfiles devshell) without the user asking"
       "Garbage-collecting the Nix store or deleting profile generations (`nix-collect-garbage`, `nix store gc`)"
       "Changing live Home Assistant configuration (automations, dashboards, energy settings) without the user asking"
     ];

@@ -8,6 +8,7 @@
 
 {
   imports = [
+    ./changelog
     ./git
     ./ghostty
     ./llm-agents

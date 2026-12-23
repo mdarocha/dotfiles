@@ -127,7 +127,7 @@ if [ ! -x "$nix_bin" ]; then
     nix_bin="nix"
 fi
 
-# NixOS ships without flakes enabled, and the nested `nix run` in .#apply needs them too
+# NixOS ships without flakes enabled, and the nested `nix run` in `apply` needs them too
 export NIX_CONFIG="extra-experimental-features = nix-command flakes"
 
 retries=3
@@ -137,7 +137,7 @@ attempt=1
 while [ "$attempt" -le "$retries" ]; do
     echo "Attempt $attempt/$retries..."
 
-    if "$nix_bin" run --accept-flake-config .#apply; then
+    if "$nix_bin" develop --accept-flake-config --command apply; then
         break
     fi
     status=$?

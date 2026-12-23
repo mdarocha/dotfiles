@@ -13,6 +13,7 @@ let
   inherit (lib) mkEnableOption mkIf;
 
   cfg = config.mdarocha.neovim;
+  inherit (config.programs) nixvim;
 
   # One Python runtime serves Neovim's provider (core), Molten's kernel
   # (notebook), and the debugpy adapter (debug).
@@ -39,6 +40,12 @@ in
   };
 
   config = mkIf cfg.enable {
+    mdarocha.changelog.packages = [
+      nixvim.package
+    ]
+    ++ map (plugin: plugin.plugin or plugin) nixvim.extraPlugins
+    ++ nixvim.extraPackagesAfter;
+
     programs.nixvim = {
       enable = true;
 

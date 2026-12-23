@@ -78,6 +78,12 @@ in
 
   config = lib.mkIf cfg.oh-my-pi.enable {
     home.packages = [ cfg.oh-my-pi.package ];
+    mdarocha.changelog.packages = [
+      pkgs.llm-agents.omp
+      pkgs.yt-dlp
+    ]
+    ++ cfg.environment.path
+    ++ cfg.environment.extraPath;
 
     home.file = lib.mkMerge [
       {

@@ -67,6 +67,11 @@ in
 
   config = lib.mkIf cfg.enable {
     home.packages = [ package ];
+    mdarocha.changelog.packages = [
+      pkgs.llm-agents.cursor-agent
+    ]
+    ++ common.environment.path
+    ++ common.environment.extraPath;
 
     home.file = lib.mapAttrs' (
       name: dir: lib.nameValuePair ".cursor/skills/${name}" { source = dir; }
