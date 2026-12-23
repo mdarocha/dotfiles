@@ -83,7 +83,6 @@ let
     "home.extraBuilderCommands"
     # Reported with versions and links as packages.
     "home.packages"
-    "mdarocha.changelog.packages"
   ];
 
   repoDefinitions =
@@ -127,6 +126,29 @@ let
       ) (if isDisabled tree then { inherit (tree) enable; } else removeAttrs tree [ "_module" ])
     );
 
+  # Wrappers in `home.packages` hide the versions of what they run.
+  agentPackages =
+    let
+      cfg = config.mdarocha.llm-agents;
+      agents =
+        lib.optional (cfg.claude-code.enable && cfg.claude-code.package != null) cfg.claude-code.package
+        ++ lib.optional cfg.copilot-cli.enable pkgs.llm-agents.copilot-cli
+        ++ lib.optional cfg.cursor-agent.enable pkgs.llm-agents.cursor-agent
+        ++ lib.optionals cfg.oh-my-pi.enable [
+          pkgs.llm-agents.omp
+          pkgs.yt-dlp
+        ];
+    in
+    agents ++ lib.optionals (agents != [ ]) (cfg.environment.path ++ cfg.environment.extraPath);
+
+  neovimPackages =
+    let
+      cfg = config.programs.nixvim;
+    in
+    lib.optionals cfg.enable (
+      [ cfg.package ] ++ map (plugin: plugin.plugin or plugin) cfg.extraPlugins ++ cfg.extraPackagesAfter
+    );
+
   packageInfo =
     package:
     let
@@ -154,7 +176,7 @@ let
 
     packages = lib.listToAttrs (
       filter ({ value, ... }: value.version != "") (
-        map packageInfo (config.home.packages ++ config.mdarocha.changelog.packages)
+        map packageInfo (config.home.packages ++ agentPackages ++ neovimPackages)
       )
     );
 
@@ -164,14 +186,8 @@ let
   };
 in
 {
-  options.mdarocha.changelog.packages = lib.mkOption {
-    type = lib.types.listOf lib.types.package;
-    default = [ ];
-    description = "Packages to report in the changelog that are missing from `home.packages`, such as ones hidden behind a wrapper.";
-  };
-
   # Without its context, the manifest doesn't keep the packages it names alive.
-  config.home.extraBuilderCommands = ''
+  home.extraBuilderCommands = ''
     ln -s ${pkgs.writeText "changelog.json" (builtins.unsafeDiscardStringContext (builtins.toJSON manifest))} $out/changelog.json
   '';
 }

@@ -67,7 +67,6 @@ in
     # cfg.package == null means the environment already ships its own
     # claude binary, so there is nothing here to wrap with our PATH/env.
     home.packages = lib.optional (cfg.package != null) wrapped;
-    mdarocha.changelog.packages = lib.optional (cfg.package != null) cfg.package;
 
     home.file = lib.mkMerge [
       {
