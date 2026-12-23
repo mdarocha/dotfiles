@@ -29,7 +29,7 @@ in
 
   config = lib.mkIf copilotCli.enable {
     home.packages = [ wrapped ];
-    mdarocha.changelog.packages = [ package ] ++ cfg.environment.path ++ cfg.environment.extraPath;
+    mdarocha.changelog.packages = [ package ];
 
     home.file = lib.mkMerge [
       {

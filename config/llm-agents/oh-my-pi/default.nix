@@ -81,9 +81,7 @@ in
     mdarocha.changelog.packages = [
       pkgs.llm-agents.omp
       pkgs.yt-dlp
-    ]
-    ++ cfg.environment.path
-    ++ cfg.environment.extraPath;
+    ];
 
     home.file = lib.mkMerge [
       {
