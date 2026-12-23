@@ -63,9 +63,9 @@ with no lead-ins, hedging, or padding.
 - Skip superlatives and validation ("you're absolutely right", "great
   question"). State the assessment plainly, including when something is wrong.
 - Avoid the usual AI tells: "not X but Y" contrasts, one-line staged closers,
-  sentences that announce the point, stock words (delve, robust, leverage,
-  seamless), forced triads, dashes as the default connector, bold on every
+  sentences that announce the point, stock words (`delve`, `robust`, `leverage`,
+  `seamless`), forced triads, dashes as the default connector, bold on every
   list item.
 - Before sending a commit message, PR title or body, or issue comment, and after
   writing doc or README prose, load the `prose-check` skill and run it over that
-  text.
+  text, including its `scripts/check-prose.py`.

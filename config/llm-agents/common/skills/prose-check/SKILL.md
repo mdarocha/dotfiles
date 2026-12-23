@@ -11,7 +11,9 @@ Remove AI writing tells without changing what the text says. Work from the text 
 
 1. Scan the text once and note each tell by its name below.
 2. Rewrite the affected sentences or paragraphs. Keep code, commands, paths, links, identifiers, and quoted material unchanged.
-3. Rescan the rewrite for the strongest tells. Then return only the final text for commit and PR text. For a file edit, write the final text and skip the report.
+3. Rescan the rewrite for the strongest tells.
+4. Run `scripts/check-prose.py <file>...` (path relative to this skill), or pipe commit and PR text to it on stdin. Fix every hit and rerun until it exits 0. It finds stock words and phrases only, so a clean run does not replace steps 1 to 3. Put a word in backticks or double quotes only when the text is about the word.
+5. Return only the final text for commit and PR text. For a file edit, write the final text and skip the report.
 
 ## Strongest tells: act on one sighting
 
@@ -32,7 +34,7 @@ Remove AI writing tells without changing what the text says. Work from the text 
 
 ## Inflation
 
-- Stock words: delve, crucial, pivotal, robust, seamless, leverage, showcase, underscore, tapestry.
+- Stock words: `delve`, `crucial`, `robust`, `leverage`, and the rest of the list in `scripts/check-prose.py`.
 - Inflated significance: "marks a pivotal moment", "a testament to".
 - Vague association: "reflecting broader trends", "in the wider ecosystem".
 - Trailing -ing rider: "..., highlighting the importance of X".

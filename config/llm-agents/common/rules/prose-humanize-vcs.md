@@ -10,4 +10,5 @@ interruptMode: tool-only
 ---
 
 A commit message or PR title/body is prose the user reads. Before sending it, load the
-`prose-check` skill (skip if already loaded this session) and run it over the text.
+`prose-check` skill (skip if already loaded this session) and run it over the text. Send
+the text only after the skill's `scripts/check-prose.py` exits 0 on it.
