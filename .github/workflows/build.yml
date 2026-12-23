@@ -22,6 +22,9 @@ jobs:
 
       - name: Install Nix
         uses: mdarocha/nix-magic-setup@v2.2.0
+        with:
+          # it installs direnv with `nix profile`, which breaks cachix-action's `nix-env` install
+          skip: direnv
 
       - name: Setup Cachix
         uses: cachix/cachix-action@v18
