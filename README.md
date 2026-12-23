@@ -42,7 +42,7 @@ The script will:
 
 ## Applying changes
 
-Run `apply` in the development shell (direnv or `nix develop`). It ends with a changelog of what changed.
+Run `apply` in the development shell (direnv or `nix develop`). It ends with a changelog of what changed, summarized by `omp` if it's logged in.
 
 ## Configurations
 
