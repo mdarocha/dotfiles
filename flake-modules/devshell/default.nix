@@ -1,3 +1,7 @@
-_: {
-  perSystem.devshells.default.imports = [ ./config ];
+{ inputs, ... }:
+{
+  perSystem.devshells.default.imports = [
+    inputs.nix-whatsnew.devshellModules.default
+    ./config
+  ];
 }
