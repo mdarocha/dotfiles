@@ -1,6 +1,6 @@
 # zsh
 
-Home Manager module for zsh, `direnv`, and a nix-index-backed `command-not-found`.
+Home Manager module for zsh, `direnv`, and `command-not-found`.
 Below are the parts that differ from a stock zsh/Home Manager setup and how to
 use them — see `default.nix` for the rest (aliases, packages, plugin list).
 
@@ -48,14 +48,12 @@ auto-`direnv allow` any `.envrc` found on shell start — this trusts arbitrary
 `.envrc` files without prompting, so only enable it on machines/directories
 you already trust.
 
-## `command-not-found` via nix-index
+## `command-not-found`
 
-Instead of nixpkgs' `programs.command-not-found` (a periodic snapshot the
-user has to fetch manually), `nix-index/` downloads a prebuilt index from
-Mic92's `nix-index-database` release the first time a lookup runs, then
-reuses it. It doesn't provide a `nix-index` binary; run
-`nix run nixpkgs#nix-index` if you want to build your own index instead of
-the community one.
+Running a missing command prints the nixpkgs packages that provide it. The
+lookup uses `programs.sqlite` from the `nixpkgs` flake input, so it works
+offline and updates with `flake.lock`. Only the `nixos-*` channel tarballs
+contain that file; `nixpkgs-unstable` and GitHub archives don't.
 
 ## Extra keybindings and plugins
 
