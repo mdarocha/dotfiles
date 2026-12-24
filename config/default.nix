@@ -13,6 +13,7 @@
     ./llm-agents
     ./zsh
     ./neovim
+    ./nix-github-auth
   ];
 
   targets.genericLinux.enable = lib.mkDefault true;
