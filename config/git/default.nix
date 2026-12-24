@@ -7,7 +7,7 @@
 
 {
   imports = [
-    ./gh.nix
+    ./gh
     ./glab.nix
   ];
 
