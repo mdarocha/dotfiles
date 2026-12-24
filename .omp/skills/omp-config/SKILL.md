@@ -54,7 +54,7 @@ echo "$CONFIGURATION"
 git branch --show-current
 ```
 
-`lib.sh` is the detection `nix run .#apply` uses; trust it over guessing from the hostname. Changes are meant for `main`. If another branch is checked out and the tree has unrelated pending changes, stop and ask before going on.
+`lib.sh` is the detection `apply` uses; trust it over guessing from the hostname. Changes are meant for `main`. If another branch is checked out and the tree has unrelated pending changes, stop and ask before going on.
 
 ### 1. Find the baseline
 
@@ -159,7 +159,7 @@ Rebuild the generated file with the step 3 command for `$CONFIGURATION` and conf
 Ask once, with these as separate described options: commit only; commit and push; commit, push and apply; or leave the working tree as it is. Do not assume any of them.
 
 - Commit with `skill://commit`, on `main`, one short message in the repo's `omp - ...` style. The commit skill forbids pushing on its own, so push only on the user's explicit choice.
-- Apply with `nix run .#apply`. On non-NixOS hosts it ends with `nix-collect-garbage -d`; mention that before running it. Activation also prunes `config.yml` entries that repeat generated values.
+- Apply with `nix develop --command apply`. On non-NixOS hosts it runs `nix-collect-garbage -d`; mention that before running it. Activation also prunes `config.yml` entries that repeat generated values.
 - After apply, run `omp config list` and confirm the new values show.
 
 ## Final report

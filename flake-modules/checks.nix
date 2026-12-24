@@ -42,6 +42,8 @@
           in
           pkgs.writeText "apps-check" paths;
 
+        devshell = self.devShells.${system}.default;
+
         "run-packages" =
           let
             homePath =

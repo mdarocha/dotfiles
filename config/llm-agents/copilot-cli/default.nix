@@ -21,6 +21,7 @@ let
   wrapped = cfg.wrapper {
     name = "copilot";
     home = ".copilot";
+    inherit package;
     program = "${package}/bin/copilot";
   };
 in

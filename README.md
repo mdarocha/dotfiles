@@ -38,8 +38,8 @@ The script will:
        
         > See https://github.com/digitallyinduced/ihp/issues/1706#issuecomment-1605415702 and https://github.com/mpscholten/TestIHPJune22/blob/c6d76d61d9b57778b1e8b2d1ff2d896c88395769/.devcontainer/devcontainer.json#L21
 
-  1. Run `nix run .#apply` to apply `home-manager` configurations from the flake
-     
+  1. Run `apply` from the development shell to activate the `home-manager` configuration
+
 ## Configurations
 
 The `flake.nix` file contains several configurations, depending on what environment we

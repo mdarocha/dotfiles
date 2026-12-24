@@ -59,6 +59,19 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+
+    devshell = {
+      url = "github:numtide/devshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-whatsnew = {
+      url = "github:mdarocha/nix-whatsnew";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
   };
 
   outputs =
@@ -67,9 +80,11 @@
       systems = [ "x86_64-linux" ];
 
       imports = [
+        inputs.devshell.flakeModule
         ./flake-modules/home-configurations
         ./flake-modules/checks.nix
         ./flake-modules/apps.nix
+        ./flake-modules/devshell
       ];
 
       perSystem =

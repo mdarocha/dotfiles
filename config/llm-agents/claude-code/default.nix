@@ -49,6 +49,7 @@ let
   wrapped = common.wrapper {
     name = "claude";
     home = ".claude";
+    inherit (cfg) package;
     program = "${cfg.package}/bin/claude --settings ${settings}";
   };
 in

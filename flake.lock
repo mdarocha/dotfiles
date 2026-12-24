@@ -45,6 +45,26 @@
         "type": "github"
       }
     },
+    "devshell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791918082,
+        "narHash": "sha256-oN9JrhRfHa7MUTdUq+11dHn7u0Z4WfEA4mhzBq0/zoQ=",
+        "owner": "numtide",
+        "repo": "devshell",
+        "rev": "9e29c63dde99a2d80c94b3d024c9768c01544558",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "devshell",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -151,6 +171,29 @@
         "type": "github"
       }
     },
+    "nix-whatsnew": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798131624,
+        "narHash": "sha256-lOKXKHl0Zq9/3TG0L4+kP1gkAc1xQ4D6eVfuTpGE5O4=",
+        "owner": "mdarocha",
+        "repo": "nix-whatsnew",
+        "rev": "cd26c760b288c6009b23c6164c9f7374cc4f4276",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mdarocha",
+        "repo": "nix-whatsnew",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797460341,
@@ -236,9 +279,11 @@
     "root": {
       "inputs": {
         "anthropics-skills": "anthropics-skills",
+        "devshell": "devshell",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
+        "nix-whatsnew": "nix-whatsnew",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "oh-my-zsh": "oh-my-zsh",

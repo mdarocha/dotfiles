@@ -44,9 +44,9 @@ let
 in
 {
   flake.homeConfigurations = {
-    nixos = mkHomeManagerConfiguration (import ./nixos.nix);
-    wsl = mkHomeManagerConfiguration (import ./wsl.nix);
-    codespace = mkHomeManagerConfiguration (import ./codespace.nix);
-    claude = mkHomeManagerConfiguration (import ./claude.nix);
+    nixos = mkHomeManagerConfiguration ./nixos.nix;
+    wsl = mkHomeManagerConfiguration ./wsl.nix;
+    codespace = mkHomeManagerConfiguration ./codespace.nix;
+    claude = mkHomeManagerConfiguration ./claude.nix;
   };
 }
