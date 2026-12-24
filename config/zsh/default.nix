@@ -10,13 +10,16 @@ let
   cfg = config.mdarocha.zsh;
 in
 {
-  imports = [ ./nix-index ];
-
   options.mdarocha.zsh = {
     autoDirenvAllow = lib.mkEnableOption "auto direnv allow on shell start";
   };
 
   config = {
+    programs.command-not-found = {
+      enable = true;
+      dbPath = "${inputs.nixpkgs}/programs.sqlite";
+    };
+
     programs.direnv = {
       enable = true;
       nix-direnv.enable = true;

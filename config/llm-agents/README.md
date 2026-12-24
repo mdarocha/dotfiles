@@ -33,7 +33,8 @@ The shared pieces live in `common/`:
   `condition` match alone.
 - Readable text is covered in three layers. The Writing and Comments sections of
   `instructions.md` always apply, which is all Copilot and Cursor get. The
-  `prose-check` skill holds the detailed list of AI writing tells. Three rules load
+  `prose-check` skill holds the detailed list of AI writing tells, plus a script that
+  catches the ones with a fixed pattern after the agent's own read. Three rules load
   it or the Comments section at the moment it matters: `markdown-prose-humanize`
   (doc edits), `prose-humanize-vcs` (commit and PR text), and `minimal-comments`
   (code comments).

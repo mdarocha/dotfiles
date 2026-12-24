@@ -11,7 +11,11 @@ Remove AI writing tells without changing what the text says. Work from the text 
 
 1. Scan the text once and note each tell by its name below.
 2. Rewrite the affected sentences or paragraphs. Keep code, commands, paths, links, identifiers, and quoted material unchanged.
-3. Rescan the rewrite for the strongest tells. Then return only the final text for commit and PR text. For a file edit, write the final text and skip the report.
+3. Rescan the rewrite for the strongest tells.
+4. After steps 1 to 3, run `scripts/check-prose.py` (path relative to this skill) on the file, or pipe the text to it on stdin. Fix each hit, or keep it if "Leave alone" covers it.
+5. Return only the final text for commit and PR text. For a file edit, write the final text and skip the report.
+
+The script is a second look for what your own read missed. It matches fixed patterns, so it cannot see most staged closers, deep-sounding sayings, forced triads, passive voice, or a reworded version of any tell below. Do steps 1 to 3 in full every time, whether or not the script reports anything.
 
 ## Strongest tells: act on one sighting
 
