@@ -40,10 +40,6 @@ The script will:
 
   1. Run `apply` from the development shell to activate the `home-manager` configuration
 
-## Applying changes
-
-Run `apply` in the development shell (direnv or `nix develop`). It ends with a changelog of what changed, with summaries if you're logged in to `omp`.
-
 ## Configurations
 
 The `flake.nix` file contains several configurations, depending on what environment we
