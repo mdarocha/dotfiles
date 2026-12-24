@@ -53,6 +53,7 @@ let
   package = common.wrapper {
     name = "cursor-agent";
     home = ".cursor";
+    package = pkgs.llm-agents.cursor-agent;
     program = "${pkgs.llm-agents.cursor-agent}/bin/cursor-agent";
     preExec = ''
       case "''${1:-}" in

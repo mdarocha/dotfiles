@@ -39,6 +39,9 @@ in
   };
 
   config = mkIf cfg.enable {
+    # Updated together with nvim-treesitter, and without changelogs.
+    whatsnew.ignoredOptions = [ "programs.nixvim.plugins.treesitter.grammarPackages" ];
+
     programs.nixvim = {
       enable = true;
 

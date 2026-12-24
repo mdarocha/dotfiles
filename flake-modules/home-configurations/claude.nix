@@ -7,6 +7,9 @@
     zsh.autoDirenvAllow = true;
   };
 
+  # Only a wrapped agent uses these packages.
+  whatsnew.ignoredOptions = [ "mdarocha.llm-agents.environment.path" ];
+
   home = {
     username = "root";
     homeDirectory = "/root";

@@ -8,7 +8,7 @@
 
 {
   imports = [
-    ./whatsnew
+    inputs.nix-whatsnew.homeModules.default
     ./git
     ./ghostty
     ./llm-agents
@@ -21,6 +21,11 @@
   home.stateVersion = "24.05";
 
   nix.registry.nixpkgs.flake = inputs.nixpkgs;
+
+  whatsnew = {
+    enable = true;
+    flake = inputs.self;
+  };
 
   systemd.user.sessionVariables = {
     # synchronize NIX_PATH with the dotfiles' nixpkgs (for <nixpkgs> angle-bracket lookups)
