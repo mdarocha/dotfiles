@@ -5,7 +5,14 @@ final: prev: {
     })
   ];
 
-  gh-actions-lock = final.callPackage ./gh-actions-lock.nix { };
+  # devenv's Nix 2.35 doesn't build against libgit2 2.0: https://github.com/NixOS/nixpkgs/issues/606560
+  devenv = prev.devenv.override {
+    nixVersions = prev.nixVersions // {
+      nixComponents_git = prev.nixVersions.nixComponents_git.overrideScope (
+        _: _: { inherit (final) libgit2; }
+      );
+    };
+  };
 
   zsh-history-substring-search = prev.zsh-history-substring-search.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
