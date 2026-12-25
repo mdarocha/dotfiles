@@ -36,6 +36,8 @@ let
         export PI_CONFIG_FILES="$PI_CONFIG_FILES:$HOME/.omp/agent/config.yml"
       fi
       export PI_AUTOMODE_SETTINGS_JSON=${lib.escapeShellArg (builtins.toJSON cfg.oh-my-pi.automode.settings)}
+      # omp has no JDK setting: without JAVA_HOME its Ghidra backend downloads Temurin.
+      export JAVA_HOME=${pkgs.openjdk25}/lib/openjdk
     '';
   };
 
