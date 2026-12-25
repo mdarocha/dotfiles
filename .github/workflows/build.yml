@@ -21,18 +21,12 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Install Nix
-        uses: mdarocha/nix-magic-setup@v2.2.0
+        uses: mdarocha/nix-magic-setup@v2.3.0
         with:
-          # it installs direnv with `nix profile`, which breaks cachix-action's `nix-env` install
+          # the devshell isn't used here
           skip: direnv
-
-      - name: Setup Cachix
-        uses: cachix/cachix-action@v18
-        with:
-          name: mdarocha-dotfiles
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-          # only push from the main branch
-          skipPush: ${{ github.event_name == 'pull_request' }}
+          cachix-name: mdarocha-dotfiles
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - run: nix flake check -L
 
