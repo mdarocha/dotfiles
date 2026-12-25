@@ -1,7 +1,14 @@
 final: prev: {
   pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-    (pyFinal: _pyPrev: {
+    (pyFinal: pyPrev: {
       jupyter_kernel_gateway = pyFinal.callPackage ./jupyter-kernel-gateway.nix { };
+
+      # Its tests need PyTables 3.11.1, whose own tests fail with c-blosc2 3.9.
+      # The import check needs pandas, which is only a test dependency.
+      pandas-stubs = pyPrev.pandas-stubs.overridePythonAttrs {
+        doCheck = false;
+        pythonImportsCheck = [ ];
+      };
     })
   ];
 
