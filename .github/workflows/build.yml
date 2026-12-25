@@ -23,8 +23,6 @@ jobs:
       - name: Install Nix
         uses: mdarocha/nix-magic-setup@v2.3.0
         with:
-          # the devshell isn't used here
-          skip: direnv
           cachix-name: mdarocha-dotfiles
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
