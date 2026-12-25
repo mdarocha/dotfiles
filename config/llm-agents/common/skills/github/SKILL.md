@@ -40,6 +40,22 @@ gh pr comment 123 --body "Before and after" --attach ./before.png --attach ./aft
 
 An attached file referenced in the body as `![alt](./login.png)` is rewritten to its uploaded URL and retains that alt text; otherwise the image or video is appended. Use `--attach './login.png#Descriptive alt text'` for an unreferenced image (the filename is the default alt text). Videos render as players and do not take alt text. `edit --attach` without `--body`/`--body-file` preserves the existing body and appends the asset; attach to one issue or PR at a time. On a partial upload failure, create/edit may still succeed remotely and print the URL while exiting nonzero: inspect the resource before retrying to avoid duplicates.
 
+### Issue statuses
+
+An issue has its own status, shown in the badge under its title ([public preview](https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/)). When the user talks about moving an issue to "backlog" or "in progress", they mean this status unless they name a project. It is separate from the Status field of GitHub Projects and doesn't need the `project` token scope. `gh issue` has no flag for it in 2.108, and `gh issue status` is unrelated, so use the API:
+
+```bash
+gh api -X PATCH repos/OWNER/REPO/issues/123 -f status="In progress"
+gh api repos/OWNER/REPO/issues -f title="Bug" -f body="Reproduction" -f status="Todo"
+gh api --paginate 'repos/OWNER/REPO/issues?state=open' \
+  --jq '.[] | select(.pull_request | not) | "\(.number)\t\(.status.name)\t\(.title)"'
+```
+
+- `Backlog` (the default for new issues), `Todo`, `In progress` and `In review` keep the issue open. `Done`, `Not planned` and `Duplicate` close it; `Duplicate` also needs `-F duplicate_issue_id=ID`.
+- Issues from before the preview can have a `null` status.
+- GitHub changes the status itself: linking a draft PR sets `In progress`, linking an open PR or marking a draft ready sets `In review`, and assigning a user sets `Todo`.
+- In issue searches, filter with `status:"in progress"`.
+
 ### Issue artifacts
 
 `gh issue artifact` (preview) attaches Markdown documents, HTML documents, and links to an issue. Read `references/artifacts.md` before creating, editing, listing, or deleting artifacts.
