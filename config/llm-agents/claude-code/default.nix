@@ -29,28 +29,13 @@ let
     ];
   };
 
-  # Passed with --settings so ~/.claude/settings.json stays writable by Claude
-  # Code; hooks from both sources merge.
-  settings = (pkgs.formats.json { }).generate "claude-settings.json" {
-    hooks =
-      lib.genAttrs
-        [
-          "PreToolUse"
-          "PostToolBatch"
-          "Stop"
-          "SubagentStop"
-          "SessionEnd"
-        ]
-        (_: [
-          { hooks = [ toolRulesHook ]; }
-        ]);
-  };
+  json = pkgs.formats.json { };
 
   wrapped = common.wrapper {
     name = "claude";
     home = ".claude";
     inherit (cfg) package;
-    program = "${cfg.package}/bin/claude --settings ${settings}";
+    program = "${cfg.package}/bin/claude --settings ${json.generate "claude-settings.json" cfg.settings}";
   };
 in
 {
@@ -62,9 +47,32 @@ in
       default = pkgs.llm-agents.claude-code;
       description = "Claude Code package to install, or null where the environment already ships its own binary.";
     };
+
+    settings = mkOption {
+      inherit (json) type;
+      default = { };
+      description = ''
+        Settings passed with `--settings`, so `~/.claude/settings.json` stays writable by
+        Claude Code. Hooks from both sources merge. Unused when `package` is null.
+      '';
+    };
   };
 
   config = mkIf cfg.enable {
+    mdarocha.llm-agents.claude-code.settings = mkIf (cfg.package != null) {
+      hooks =
+        lib.genAttrs
+          [
+            "PreToolUse"
+            "PostToolBatch"
+            "Stop"
+            "SubagentStop"
+            "SessionEnd"
+          ]
+          (_: [
+            { hooks = [ toolRulesHook ]; }
+          ]);
+    };
     # cfg.package == null means the environment already ships its own
     # claude binary, so there is nothing here to wrap with our PATH/env.
     home.packages = lib.optional (cfg.package != null) wrapped;
