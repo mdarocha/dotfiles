@@ -69,7 +69,6 @@
                     mdarocha.llm-agents = {
                       copilot-cli.enable = true;
                       claude-code.enable = true;
-                      cursor-agent.enable = true;
                       oh-my-pi.enable = true;
                     };
                   }
@@ -80,7 +79,7 @@
             export HOME="$TMPDIR/home"
             mkdir -p "$HOME"
 
-            for cmd in git zsh gh copilot claude cursor-agent omp; do
+            for cmd in git zsh gh copilot claude omp; do
               if [ ! -x "${homePath}/bin/$cmd" ]; then
                 echo "missing executable in Home Manager profile: $cmd" >&2
                 exit 1

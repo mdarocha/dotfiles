@@ -6,7 +6,7 @@ instructions, tools, and skills.
 Pick the agents you want:
 
 ```nix
-mdarocha.llm-agents.enabledAgents = [ "claude" "copilot" "cursor" "omp" ];
+mdarocha.llm-agents.enabledAgents = [ "claude" "copilot" "omp" ];
 ```
 
 The agent packages come from [`numtide/llm-agents.nix`][llm-agents]. This module
@@ -27,12 +27,12 @@ The shared pieces live in `common/`:
   agent's skills directory.
 - `rules/` holds short rules that fire when the agent does something that matches,
   like editing a doc file. oh-my-pi supports them natively, and Claude Code gets them
-  through a hook. Copilot and Cursor get no rules. A rule with a `question` fires in
+  through a hook. Copilot gets no rules. A rule with a `question` fires in
   oh-my-pi only when its `judge` role answers yes (`ttsr.judge: auto` needs a native
   judge model such as TypeSafe jev); the hook can't ask, so it fires on the
   `condition` match alone.
 - Readable text is covered in three layers. The Writing and Comments sections of
-  `instructions.md` always apply, which is all Copilot and Cursor get. The
+  `instructions.md` always apply, which is all Copilot gets. The
   `prose-check` skill holds the detailed list of AI writing tells, plus a script that
   catches the ones with a fixed pattern after the agent's own read. Three rules load
   it or the Comments section at the moment it matters: `markdown-prose-humanize`
@@ -57,13 +57,9 @@ The shared pieces live in `common/`:
   shared rules through a hook. On machines that already have their own `claude`, set
   `claude-code.package = null` to install only the configuration.
 - Copilot CLI (`copilot-cli/`) installs [`copilot`][copilot-cli].
-- Cursor Agent (`cursor-agent/`) installs [`cursor-agent`][cursor-agent]. It has no
-  global instructions file, so the wrapper adds a directory holding one to every
-  session.
 
 [llm-agents]: https://github.com/numtide/llm-agents.nix
 [omp-automode]: https://github.com/mdarocha/omp-automode
 [omp]: https://github.com/can1357/oh-my-pi
 [copilot-cli]: https://github.com/github/copilot-cli
 [claude-code]: https://github.com/anthropics/claude-code
-[cursor-agent]: https://cursor.com/
