@@ -30,8 +30,14 @@
         "github-copilot/claude-haiku-5.5"
       ];
       # The wildcard keeps the id and lands on Copilot's 328K rows; the -1m rows are the same model and price.
-      "anthropic/claude-sonnet-5-6" = [ "github-copilot/claude-sonnet-5.6-1m" ];
-      "anthropic/claude-opus-5-6" = [ "github-copilot/claude-opus-5.6-1m" ];
+      "anthropic/claude-sonnet-5-6" = [
+        "github-copilot/claude-sonnet-5.6-1m"
+        "github-copilot/claude-sonnet-5.5-1m"
+      ];
+      "anthropic/claude-opus-5-6" = [
+        "github-copilot/claude-opus-5.6-1m"
+        "github-copilot/claude-opus-5.5-1m"
+      ];
       "anthropic/*" = [ "github-copilot/*" ];
       web = [
         "web/exa"
