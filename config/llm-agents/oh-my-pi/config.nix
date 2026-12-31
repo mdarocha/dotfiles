@@ -148,7 +148,7 @@
 
   # binary analysis: Nix-provided Ghidra and the shared agent Python env (has pyghidra)
   ghidra = {
-    installDir = "${pkgs.ghidra}/lib/ghidra";
+    installDir = config.mdarocha.llm-agents.environment.env.GHIDRA_INSTALL_DIR;
     python = "${config.mdarocha.llm-agents.environment.env.VIRTUAL_ENV}/bin/python";
   };
 

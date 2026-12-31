@@ -52,6 +52,10 @@ in
         PUPPETEER_EXECUTABLE_PATH = "${chromium}/bin/chromium";
         PUPPETEER_SKIP_DOWNLOAD = "true";
         JS_DEBUG_DAP_SERVER = "${pkgs.vscode-js-debug}/lib/node_modules/js-debug/dist/src/dapDebugServer.js";
+        # pyghidra can't locate Ghidra or a JDK by itself, and omp's Ghidra
+        # backend downloads Temurin when JAVA_HOME is unset.
+        GHIDRA_INSTALL_DIR = "${pkgs.ghidra}/lib/ghidra";
+        JAVA_HOME = "${pkgs.openjdk25}/lib/openjdk";
       };
       description = "Environment variables exported alongside `path` for every configured coding agent.";
     };
