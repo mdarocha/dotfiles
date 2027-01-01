@@ -125,6 +125,7 @@
     maxEffort = "high";
     capEffortAtParent = false;
     maxRecursionDepth = 2;
+    perCallModel = "on";
   };
 
   # providers
@@ -135,6 +136,7 @@
     tinyModelDevice = "auto";
     tinyModelDtype = "auto";
   };
+  speech.enhanced = true;
   telemetry.otlpExportEnabled = false;
 
   # Stencil services (Spotlight, the ABKit WebKit engine from build.stencil.so) stay off.
@@ -186,5 +188,7 @@
   # - features.yieldToAsk: declined as a new setting; skip in future audits.
   # - retry.fallbackChains.vision: intentionally left unmanaged; skip in future audits.
   # - auth.broker: intentionally left unmanaged; skip in future audits.
+  # - modelRoles.image: intentionally left unmanaged; skip in future audits.
+  # - retry.fallbackChains.image: intentionally left unmanaged; skip in future audits.
 
 }
