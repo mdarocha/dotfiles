@@ -1,6 +1,6 @@
 ---
 name: github
-description: Work with GitHub repositories, issues, pull requests, attachments, issue artifacts, reviews, Actions, and stacked PRs. Use for GitHub resources, CI checks, `gh` commands, or requests to create, link, update, sync, or merge a PR stack.
+description: Work with GitHub repositories, issues, pull requests, attachments, issue and pull request artifacts, reviews, Actions, and stacked PRs. Use for GitHub resources, CI checks, `gh` commands, or requests to create, link, update, sync, or merge a PR stack.
 user-invocable: false
 ---
 
@@ -8,37 +8,24 @@ user-invocable: false
 
 Prefer a session's structured GitHub tool for supported operations; use `gh` for gaps such as review-thread mutations, releases, and `gh stack`. Use `gh` rather than raw HTTP or browser automation for CLI-supported operations. Read existing state before changing it. A request to create or link PRs authorizes those actions, not a merge; follow the session's permission policy for other remote changes. Do not assume a command will prompt for approval.
 
-For `gh pr`, `gh issue`, and other supported commands, use `--repo owner/repo` outside the checkout or when targeting another repository; `gh stack` operates in the current checkout. Use `--json`/`--jq` for structured output and `--paginate` when the first page is insufficient. Avoid interactive selectors and editors in agent runs. `gh <command> --help` is the source for flags not covered here.
+Outside the checkout, or for another repository, pass `--repo owner/repo` (`gh stack` takes `GH_REPO=owner/repo` instead). Avoid interactive selectors and editors. `gh <command> --help` is the source for flags not covered here.
 
 ## Pull requests and issues
 
-```bash
-gh pr list --json number,title,baseRefName,headRefName,state
-gh pr view 123 --json title,body,state,files,commits
-gh pr diff 123
-gh pr checks 123
-gh pr create --base main --head feature --title "Title" --body "Description"
-gh pr edit 123 --add-reviewer user1
-gh pr review 123 --request-changes --body "Requested change"
-
-gh issue list --state open --json number,title,labels
-gh issue view 123 --comments
-gh issue create --title "Bug" --body "Reproduction and expected behavior"
-```
-
-Honor the repository's worktree/branch convention when checking out a PR; don't replace the user's working tree merely to read it. For code search, use the available code-search tool; `gh search code "term" --repo owner/repo` also finds code in repositories accessible to your GitHub account.
+- Honor the repository's worktree/branch convention when checking out a PR; don't replace the user's working tree merely to read it.
+- `gh pr diff` takes no path arguments. Read one file with `pr://<N>/diff/<i>`, or filter with `--exclude <glob>` or `--name-only`.
+- Sub-issues, dependencies and types have flags: `gh issue create --parent/--blocked-by/--blocking/--type`, `gh issue edit --add-sub-issue/--add-blocked-by`, and `--json parent,subIssues,blockedBy,blocking,issueType`.
 
 ### Images and videos
 
-The dotfiles-managed `gh` supports `--attach` on `gh issue create/edit/comment`, `gh pr create/edit/comment`, and `gh issue artifact create/edit`. Use it to upload images or videos directly to a body or comment; repeat the flag for multiple files (up to 50 per command). It does not accept arbitrary file types; Markdown and HTML files go on an issue as artifacts.
+`gh issue create/edit/comment`, `gh pr create/edit/comment/review`, and `gh issue artifact create/edit` take `--attach <file>`, repeatable up to 50. It takes images and videos only; Markdown and HTML documents go up as artifacts.
 
 ```bash
 gh issue create --title "Login fails" --body 'Screenshot: ![error state](./login.png)' --attach ./login.png
 gh issue edit 123 --attach './after.png#Updated login screen'
-gh pr comment 123 --body "Before and after" --attach ./before.png --attach ./after.png
 ```
 
-An attached file referenced in the body as `![alt](./login.png)` is rewritten to its uploaded URL and retains that alt text; otherwise the image or video is appended. Use `--attach './login.png#Descriptive alt text'` for an unreferenced image (the filename is the default alt text). Videos render as players and do not take alt text. `edit --attach` without `--body`/`--body-file` preserves the existing body and appends the asset; attach to one issue or PR at a time. On a partial upload failure, create/edit may still succeed remotely and print the URL while exiting nonzero: inspect the resource before retrying to avoid duplicates.
+A `![alt](./file)` reference in the body is rewritten to the uploaded URL; otherwise the file is appended, with alt text from `#...` (default: the filename; videos take none). `edit --attach` without a body flag keeps the existing body, one issue or PR at a time. On a partial upload failure the command exits nonzero but may still have created or updated the resource: check before retrying.
 
 ### Issue statuses
 
@@ -51,14 +38,14 @@ gh api --paginate 'repos/OWNER/REPO/issues?state=open' \
   --jq '.[] | select(.pull_request | not) | "\(.number)\t\(.status.name)\t\(.title)"'
 ```
 
-- `Backlog` (the default for new issues), `Todo`, `In progress` and `In review` keep the issue open. `Done`, `Not planned` and `Duplicate` close it; `Duplicate` also needs `-F duplicate_issue_id=ID`.
+- `Draft`, `Backlog` (the default for new issues), `Todo`, `In progress` and `In review` keep the issue open. `Done`, `Not planned` and `Duplicate` close it; `Duplicate` also needs `-F duplicate_issue_id=ID`.
 - Issues from before the preview can have a `null` status.
 - GitHub changes the status itself: linking a draft PR sets `In progress`, linking an open PR or marking a draft ready sets `In review`, and assigning a user sets `Todo`.
 - In issue searches, filter with `status:"in progress"`.
 
-### Issue artifacts
+### Artifacts
 
-`gh issue artifact` (preview) attaches Markdown documents, HTML documents, and links to an issue. Read `references/artifacts.md` before creating, editing, listing, or deleting artifacts.
+Markdown and HTML documents can be attached to issues (`gh issue artifact`) and to pull requests (REST API). Read `references/artifacts.md` before creating, reading, or deleting either kind.
 
 ### Reviews
 
@@ -68,31 +55,37 @@ Copilot review requests and effort are in `references/reviews.md`. Review thread
 
 Green means two things: the latest CI run for the pushed head passes, and every review thread is answered and either resolved or left open with a stated reason. Repeat until neither has open items.
 
-1. Wait for CI: `scripts/ci-wait.sh --pr 123`. Exit 0 means all checks passed; 1 means a check failed and the script prints the failure excerpt; 2 means timeout; 3 means no checks appeared. Its default timeout is 1800 s, so give the tool call a longer timeout or run it in the background. A `github` tool `run_watch` can replace it, but it watches only Actions runs, so checks and statuses from other apps go unseen. When its result says `Log tail unavailable` (gh refuses logs that contain escape sequences), get the log with `scripts/ci-failures.sh <run-id>`.
+1. Wait for CI: `scripts/ci-wait.sh --pr 123`. Exit 0 all passed; 1 a check failed (the failure excerpt is printed); 2 timeout; 3 no checks appeared; 4 `gh` or the API failed. The default timeout is 1800 s, so give the tool call a longer one or run it in the background. `--fail-fast` returns at the first failure so you can start fixing while other jobs run. A `github` tool `run_watch` also works, but it watches only Actions runs, so checks and statuses from other apps go unseen.
 2. On failure, fix the cause, verify locally when that is cheaper than another push, commit, and push.
-3. List review threads: `scripts/pr-threads.sh list 123`. It prints unresolved threads with every comment and the non-empty review summaries; `--all` includes resolved and outdated threads. Each thread header shows its ID. A `pr://123` read shows review comments too, but without thread IDs or resolved state, and with the whole PR body.
+3. List review threads: `scripts/pr-threads.sh list 123`. It prints unresolved threads (outdated ones too: a push does not answer a thread) and non-empty review summaries; `--all` adds resolved threads. A `pr://123` read shows the comments without thread IDs or resolved state.
 4. For each thread, read the full comment, then either fix the code or decide not to change it. Push the fix first, so the reply can cite a commit that exists.
-5. Reply with the commit short SHA and what changed, or with the reason for not changing: `scripts/pr-threads.sh reply PRRT_ID "text"`.
+5. Reply with the commit short SHA and what changed, or with the reason for not changing: `scripts/pr-threads.sh reply PRRT_ID "text"`. For text with backticks or `$`, pass `-` and a quoted heredoc.
 6. Resolve only threads that have a reply: `scripts/pr-threads.sh resolve PRRT_ID [PRRT_ID...]`. Leave a thread open when the reviewer should decide.
 7. A review summary with no thread needs a PR comment, not a thread reply: `gh pr comment 123 --body "..."`.
 8. Return to step 1 for the new head.
 
 Bot reviewers, including Copilot, post threads the same way.
 
+To wait for a human review or a merge, use `gh event listen` (Event Streams preview; `gh` prints a hint about it only for accounts that have it). It reports only events after it attaches, so read the PR state once it is listening, and set `--timeout` (exit 8). It does not replace `ci-wait.sh`: it sends one event per check suite.
+
 ## Stacked pull requests
 
-Read `references/stacks.md` before creating, linking, or merging a stack. It covers the `gh stack` commands, the bottom-to-top linking rule, and exit codes. Stacks are a public preview: check `gh stack <subcommand> --help` before relying on a flag.
+Read `references/stacks.md` before creating, linking, retargeting, or merging a stack.
 
-## Actions and other operations
+## Actions
+
+`scripts/ci-failures.sh` (in this skill's directory) reports failed jobs: failed steps, error annotations, and a log excerpt around the error. Pass `--pr 123`, a run ID, a run or job URL (a job URL shows only that job), or nothing for the newest failed run on the current branch; `-n` sets the excerpt length. It works as soon as a job finishes, while `gh run view --log*` waits for the whole run.
 
 ```bash
-gh run list --workflow ci.yml --branch main --limit 10
-gh run view 123456789 --log-failed
-gh workflow view ci.yml --yaml
-gh release view v1.0.0
-gh api /repos/owner/repo --jq '.default_branch'
+gh api --allow-escape-sequences repos/OWNER/REPO/actions/jobs/JOB_ID/logs > job.log  # full log; gh api refuses colored output without the flag
+gh api repos/OWNER/REPO/check-runs/JOB_ID/annotations                                # job ID = check run ID
+gh api repos/OWNER/REPO/actions/concurrency_groups                                   # add /NAME (URL-encoded) for the holder and the pending run
 ```
 
-Use `gh api` for operations missing from native tools and `gh` subcommands; GET and GraphQL queries read state, while POST/PATCH/DELETE and GraphQL mutations change it. Don't classify every `gh api` call as mutating.
+- Concurrency: by default a group holds one pending run, and a newer one cancels it. `queue: max` keeps up to 100 pending; it can't be combined with `cancel-in-progress: true`.
+- Lockfile: in a repository with `.github/workflows/actions.lock`, run `gh actions-lock` after changing a `uses:` ref and commit the result (`--verify` checks without writing). A locked workflow needs every dependency listed.
+- Cache: PR runs save under `refs/pull/N/merge`, which other branches can't restore. To clear one PR's caches: `gh cache delete --all --ref refs/pull/N/merge --succeed-on-no-caches`. A repository gets 10 GB by default; `gh cache list --sort size_in_bytes` shows what fills it.
+- `cache-mode: read|write|write-only|none`, on a workflow or job, limits what it can do with the cache.
+- Public repositories with no event policy of their own block `pull_request_target` by default since 2026-12-02.
 
-`scripts/ci-failures.sh` (in this skill's directory) prints failed jobs and steps with log prefixes stripped, so it is shorter than raw `gh run view --log-failed`. Pass a PR (`--pr 123`), a run ID (`123456789 -n 80`), or nothing for the latest failed run on the current branch. `gh pr checks` exits 8 while checks are pending; the script treats that as normal.
+Use `gh api` for operations missing from native tools and `gh` subcommands; GET and GraphQL queries read state, while POST/PATCH/PUT/DELETE and GraphQL mutations change it. Don't classify every `gh api` call as mutating.

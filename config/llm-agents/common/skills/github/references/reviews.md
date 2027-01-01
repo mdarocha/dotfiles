@@ -16,4 +16,4 @@ GraphQL equivalent: `requestCopilotCodeReview(input: {pullRequestId: $id, review
 
 `gh pr edit 123 --add-reviewer "@copilot"`, REST `requested_reviewers`, and GraphQL `requestReviews` take no effort level. The reviewer bot login is `copilot-pull-request-reviewer[bot]`; GraphQL `requestReviewsByLogin` takes it as `botLogins`.
 
-Copilot uses the first effort that applies: the one chosen in the request, the one already used on the PR, the requester's personal setting, the repository setting, the organization setting (or the owner's setting on a user-owned repository), then Balanced. The `Review effort:` line in the review body shows what actually ran.
+Copilot uses the first effort that applies: the one chosen in the request, the one already used on the PR, the requester's personal setting, the repository setting, the organization setting (or the owner's setting on a user-owned repository), then GitHub's default (Balanced, changing to Adaptive on 2027-01-14). The `Review effort:` line in the review body shows what actually ran.
