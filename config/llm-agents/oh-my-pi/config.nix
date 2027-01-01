@@ -61,7 +61,6 @@
     strip = true;
     stripAfterDays = 90;
   };
-  btw.inject = true;
   doubleEscapeAction = "tree";
   title.refreshAfterPrompts = 3;
   todo.midRunNudges = "backoff";
@@ -103,7 +102,6 @@
   security.enabled = true;
   github.enabled = true;
   gitlab.enabled = true;
-  generate_image.enabled = true;
   edit.autoRepair.enabled = true;
   lsp.diagnosticsOnEdit = true;
   secrets.enabled = true;
@@ -123,13 +121,11 @@
       commits = "ai";
     };
     eager = "preferred";
-    agentPrewalk.designer = "on";
     enableEffort = true;
     maxEffort = "high";
     capEffortAtParent = false;
     maxRecursionDepth = 2;
   };
-  prewalk.auto = "off";
 
   # providers
   providers = {
@@ -187,5 +183,8 @@
   # - display.usage.items: declined as a new setting; skip in future audits.
   # - steeringTarget: declined as a new setting; skip in future audits.
   # - tools.textToolCalls: declined as a new setting; skip in future audits.
+  # - features.yieldToAsk: declined as a new setting; skip in future audits.
+  # - retry.fallbackChains.vision: intentionally left unmanaged; skip in future audits.
+  # - auth.broker: intentionally left unmanaged; skip in future audits.
 
 }
