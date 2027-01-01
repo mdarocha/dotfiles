@@ -66,7 +66,7 @@ Green means two things: the latest CI run for the pushed head passes, and every 
 
 Bot reviewers, including Copilot, post threads the same way.
 
-To wait for a human review or a merge, `gh` suggests `gh event listen` (Event Streams preview, which an account has to be admitted to). It reports only events after it attaches, so read the PR state once it is listening, and set `--timeout` (exit 8). It does not replace `ci-wait.sh`: it sends one event per check suite.
+To wait for a human review or a merge, use `gh event listen` (Event Streams preview; `gh` prints a hint about it only for accounts that have it). It reports only events after it attaches, so read the PR state once it is listening, and set `--timeout` (exit 8). It does not replace `ci-wait.sh`: it sends one event per check suite.
 
 ## Stacked pull requests
 

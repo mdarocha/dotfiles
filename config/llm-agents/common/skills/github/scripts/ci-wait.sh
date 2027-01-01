@@ -76,6 +76,11 @@ while (($#)); do
   esac
 done
 
+# After reading a PR, gh tells agents about `gh event listen` on stderr. Keep only errors.
+pr_view() {
+  gh pr view "$@" 2> >(sed '/^hint: /,/gh event listen --help/d' >&2)
+}
+
 repo_flag=()
 if [[ -n $repo ]]; then
   repo_flag=(--repo "$repo")
@@ -87,7 +92,7 @@ else
 fi
 
 if [[ -z $sha && -n $pr ]]; then
-  sha=$(gh pr view "$pr" "${repo_flag[@]}" --json headRefOid --jq .headRefOid) || exit 4
+  sha=$(pr_view "$pr" "${repo_flag[@]}" --json headRefOid --jq .headRefOid) || exit 4
   pr_head=$sha
 else
   pr=""
@@ -169,7 +174,7 @@ while :; do
     if [[ -z $rows ]]; then
       if ((elapsed >= grace)); then
         echo "No checks reported for ${sha:0:7} in $repo after ${grace}s."
-        if [[ -n $pr && $(gh pr view "$pr" "${repo_flag[@]}" --json mergeable --jq .mergeable) == CONFLICTING ]]; then
+        if [[ -n $pr && $(pr_view "$pr" "${repo_flag[@]}" --json mergeable --jq .mergeable) == CONFLICTING ]]; then
           echo "PR $pr has merge conflicts, so pull_request workflows do not run."
         fi
         exit 3
@@ -205,7 +210,7 @@ echo "Checks for ${sha:0:7} in $repo:"
 } | awk -F'\t' 'NF { printf "%-16s %s\n", ($2 == "completed" ? $3 : $2), $1 }'
 
 if [[ -n $pr ]]; then
-  head=$(gh pr view "$pr" "${repo_flag[@]}" --json headRefOid --jq .headRefOid) || head=$pr_head
+  head=$(pr_view "$pr" "${repo_flag[@]}" --json headRefOid --jq .headRefOid) || head=$pr_head
   [[ $head == "$pr_head" ]] || echo "PR $pr head moved to ${head:0:7} while waiting; these results are stale."
 fi
 

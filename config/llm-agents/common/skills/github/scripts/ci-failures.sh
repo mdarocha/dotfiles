@@ -53,6 +53,11 @@ if [[ $run =~ github\.com/([^/]+/[^/]+)/actions/runs/([0-9]+)(/attempts/[0-9]+)?
 fi
 [[ -n $repo ]] || repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 
+# After reading a PR, gh tells agents about `gh event listen` on stderr. Keep only errors.
+pr_view() {
+  gh pr view "$@" 2> >(sed '/^hint: /,/gh event listen --help/d' >&2)
+}
+
 # Reads a raw job log on stdin and prints the excerpt.
 excerpt() {
   LC_ALL=C awk -v max="$lines" '
@@ -202,7 +207,7 @@ run_report() {
 
 runs=()
 if [[ -n $pr ]]; then
-  info=$(gh pr view "$pr" --repo "$repo" --json headRefOid,statusCheckRollup)
+  info=$(pr_view "$pr" --repo "$repo" --json headRefOid,statusCheckRollup)
   # Failed (else cancelled) check runs and statuses, as "name<TAB>url".
   checks=$(jq -r '[.statusCheckRollup[] | {name: (.name // .context), url: (.detailsUrl // .targetUrl // ""), result: (.conclusion // .state)}]
     | map(select(.result | IN("FAILURE", "ERROR", "TIMED_OUT", "STARTUP_FAILURE", "ACTION_REQUIRED"))) as $failed
